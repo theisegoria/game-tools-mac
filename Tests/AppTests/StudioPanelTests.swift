@@ -88,15 +88,16 @@ import enum VoxelOctreeBakerKit.EngineOutput
 
     /// The person's own head goes along with the track.
     @Test func theHeadOfAFaceGoesAlong() throws {
-        let examples = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../../Face Animation Studio").standardizedFileURL
-        let files = try #require(FileManager.default.enumerator(at: examples, includingPropertiesForKeys: nil)).compactMap { $0 as? URL }.filter { !$0.path.contains("/build/") }
+        // Use the same fixture as targets/face.yml, even in a checkout under a folder named build.
+        let sample = URL(filePath: #filePath).deletingLastPathComponent()
+            .appending(path: "../../../Face Animation Studio/Examples/S11.glb").standardizedFileURL
         func panel(_ choice: Any?) -> FaceEditor.NSSavePanel {
             let panel = FaceEditor.NSSavePanel(choice, file: "FaceEditor/Editor.swift", function: "save(_:target:)")
             panel.nameFieldStringValue = "Hero.glb"
             return panel
         }
         #expect(FaceEditor.gameExport(panel(nil)) == ["format": "glb"])
-        let sample = try #require(files.first { $0.lastPathComponent == "S11.glb" })
+        try #require(FileManager.default.isReadableFile(atPath: sample.path))
         let known = try FaceEditor.openRig(sample)
         #expect(FaceEditor.gameExport(panel(FaceEditor.RigExport(known, .source))) == ["format": "glb", "head": "s11", "lipContact": "source", "blinkContact": "source"])
         // Our form can't write a head it has no file of, so the tool's own panel stays.
