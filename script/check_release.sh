@@ -10,8 +10,18 @@ helper="$app/Contents/MacOS/gametools"; resources="$app/Contents/Resources"
 
 codesign --verify --deep --strict "$app" || fail "the signature is broken"
 for program in "$app" "$helper"; do
-  codesign -dv "$program" 2>&1 | grep -q 'flags=.*runtime' || fail "$(basename "$program") has no hardened runtime"
-  codesign -d --entitlements - --xml "$program" 2>/dev/null | grep -q get-task-allow && fail "$(basename "$program") lets debuggers in"
+  # Read codesign to completion. An early grep exit can give codesign SIGPIPE
+  # and make a valid Developer ID signature fail under pipefail.
+  if ! signature=$(codesign -dv "$program" 2>&1); then
+    fail "cannot read the signature of $(basename "$program")"
+    continue
+  fi
+  grep -q 'flags=.*runtime' <<< "$signature" || fail "$(basename "$program") has no hardened runtime"
+  if ! rights=$(codesign -d --entitlements - --xml "$program" 2>/dev/null); then
+    fail "cannot read entitlements for $(basename "$program")"
+    continue
+  fi
+  grep -q get-task-allow <<< "$rights" && fail "$(basename "$program") lets debuggers in"
 done
 [ -z "$(find "$app" -name '*.dylib')" ] || fail "it holds debug or preview libraries"
 private=$(grep -rlF "/Users/" "$app"); [ -z "$private" ] || fail "folders of this Mac are named in: $private"
