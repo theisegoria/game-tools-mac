@@ -1,0 +1,76 @@
+targetTemplates:
+  # Every tool's module, with the kits it uses: the modules are static libraries, so what links them links the kits too.
+  # The command line, the app and the app's tests all use this list. A new tool goes here.
+  Tools:
+    dependencies:
+      - package: GTCore
+        product: GTCore
+      - target: MaterialModule
+      - package: MaterialLabKit
+        product: MaterialLabKit
+      - target: TextureModule
+      - package: NeuralTextureStudio
+        product: NeuralTextureKit
+      - target: HapticModule
+      - target: Haptic/HapticComposerKit
+      - target: TerrainModule
+      - target: Terrain/TerrainStudioKit
+      - target: Terrain/TerrainStudioCompanionFormat
+      - target: LightModule
+      - target: Light/NeuralLightStudioKit
+      - target: Light/NeuralLightStudioCompanionFormat
+      - target: SkinModule
+      - target: Skin/NeuralSkinStudioKit
+      - target: VoxelModule
+      - target: Voxel/VoxelOctreeBakerKit
+      - target: Voxel/VoxelOctreeBakerCompanionFormat
+      - target: Voxel/VoxelOctreeBakerReader
+      - target: MotionModule
+      - target: Motion/NeuralMotionStudioKit
+      - target: Motion/NeuralMotionStudioCompanionFormat
+      - target: FaceModule
+      - target: Face/FaceAnimationStudioKit
+      - target: Face/CompanionFormat
+      - target: LinkModule
+      - target: ClothModule
+      - package: NeuralClothStudio
+        product: NeuralClothKit
+    settings:
+      base:
+        # Folders with the kits' own C modules. Keep them all here: a target can have this setting only once.
+        SWIFT_INCLUDE_PATHS: >-
+          $(inherited)
+          "$(SRCROOT)/../Neural Motion Studio/Runtime"
+          "$(SRCROOT)/../Neural Light Studio/Config"
+          "$(SRCROOT)/../Neural Light Studio/Runtime"
+          "$(SRCROOT)/../Voxel Octree Baker/Sources/CNeuralLight"
+          "$(SRCROOT)/../Voxel Octree Baker/Sources/SVOReader/Bridge/include"
+          "$(SRCROOT)/../Face Animation Studio/Config"
+        # The kits of Neural Light and Voxel Octree Baker have C++ inside.
+        OTHER_LDFLAGS: $(inherited) -lc++
+  # Release settings of the two programs people run: the app and its helper.
+  ReleaseProgram:
+    settings:
+      configs:
+        Release:
+          # The kits are static libraries with commands and studies that nothing here calls.
+          DEAD_CODE_STRIPPING: YES
+          # Strips symbols, which otherwise happens only in an archive. The .dSYM file beside the program keeps them.
+          DEPLOYMENT_POSTPROCESSING: YES
+          # Apple's notary service asks for both: the hardened runtime, and no permission for debuggers.
+          ENABLE_HARDENED_RUNTIME: YES
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+targets:
+  gametools:
+    type: tool
+    platform: macOS
+    templates: [Tools, ReleaseProgram]
+    sources: [Sources/gametools]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.cli
+        # GameToolsApp embeds this helper. Install only the app as the archive's top-level product.
+        SKIP_INSTALL: YES
+        GENERATE_INFOPLIST_FILE: YES
+        CREATE_INFOPLIST_SECTION_IN_BINARY: YES
+    scheme: {}

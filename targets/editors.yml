@@ -1,0 +1,49 @@
+# The Material and Texture editors. For the app only; the CLI never links them.
+targets:
+  StudioEditors:
+    type: library.static
+    platform: macOS
+    sources:
+      - Sources/GTEditors/MaterialEditor
+      - Sources/GTEditors/TextureEditor
+    dependencies:
+      - package: GTCore
+        product: GTCore
+      - package: MaterialLabKit
+        product: MaterialLabKit
+      - package: MaterialLabKit
+        product: MaterialLabCore
+      - package: NeuralTextureStudio
+        product: NeuralTextureKit
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+        # Nothing here is used from Objective-C, and copying the header is not allowed in the script sandbox.
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: ""
+        # Xcode gives a static library no module map for the package's C core.
+        OTHER_SWIFT_FLAGS: $(inherited) -Xcc "-fmodule-map-file=$(OBJROOT)/GeneratedModuleMaps/MaterialLabCore.modulemap"
+  EditorTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests/EditorTests]
+    dependencies:
+      - target: StudioEditors
+      # The window's own views. It needs only GTCore.
+      - target: GTShell
+      - target: MaterialModule
+      - target: TextureModule
+      - package: GTCore
+        product: GTCore
+      - package: MaterialLabKit
+        product: MaterialLabKit
+      - package: MaterialLabKit
+        product: MaterialLabCore
+      - package: NeuralTextureStudio
+        product: NeuralTextureKit
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.editor-tests
+    scheme:
+      testTargets: [EditorTests]

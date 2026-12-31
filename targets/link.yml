@@ -1,0 +1,99 @@
+# The live link: link.send and link.status. The app must also merge Sources/GTModules/LinkModule/Text.xcstrings into its text.
+targetTemplates:
+  # Each kit has its own copy of StudioLink, which writes that tool's name and version into the ticket.
+  LinkKits:
+    dependencies:
+      - package: GTCore
+        product: GTCore
+      - target: Haptic/HapticComposerKit
+      - target: Terrain/TerrainStudioKit
+      - target: Light/NeuralLightStudioKit
+      - target: Skin/NeuralSkinStudioKit
+      - target: Voxel/VoxelOctreeBakerKit
+      - target: Motion/NeuralMotionStudioKit
+      - target: Face/FaceAnimationStudioKit
+    settings:
+      base:
+        # Folders with the kits' own C modules, as in targets/gametools.yml.
+        SWIFT_INCLUDE_PATHS: >-
+          $(inherited)
+          "$(SRCROOT)/../Neural Motion Studio/Runtime"
+          "$(SRCROOT)/../Neural Light Studio/Config"
+          "$(SRCROOT)/../Neural Light Studio/Runtime"
+          "$(SRCROOT)/../Voxel Octree Baker/Sources/CNeuralLight"
+          "$(SRCROOT)/../Voxel Octree Baker/Sources/SVOReader/Bridge/include"
+          "$(SRCROOT)/../Face Animation Studio/Config"
+targets:
+  LinkModule:
+    type: library.static
+    platform: macOS
+    templates: [LinkKits]
+    sources:
+      - path: Sources/GTModules/LinkModule
+        excludes: ["*.xcstrings"]
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        # Nothing here is used from Objective-C, and the script sandbox forbids copying the header.
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: ""
+  # A stand-in for a game: the C header that the studios give to games, in a process of its own.
+  LinkTestReceiver:
+    type: tool
+    platform: macOS
+    sources: [Tests/LinkModuleTests/Receiver]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.link-test-receiver
+        GENERATE_INFOPLIST_FILE: YES
+        HEADER_SEARCH_PATHS: '"$(SRCROOT)/../Terrain Studio/Runtime"'
+        SKIP_INSTALL: YES
+  LinkModuleTests:
+    type: bundle.unit-test
+    platform: macOS
+    templates: [LinkKits]
+    sources:
+      - path: Tests/LinkModuleTests
+        excludes: [Receiver]
+    dependencies:
+      - target: LinkModule
+      - target: LinkTestReceiver
+        link: false
+      - target: HapticModule
+      - target: TerrainModule
+      - target: LightModule
+      - target: SkinModule
+      - target: VoxelModule
+      - target: MotionModule
+      - target: FaceModule
+      - target: Terrain/TerrainStudioCompanionFormat
+      - target: Light/NeuralLightStudioCompanionFormat
+      - target: Voxel/VoxelOctreeBakerCompanionFormat
+      - target: Voxel/VoxelOctreeBakerReader
+      - target: Motion/NeuralMotionStudioCompanionFormat
+      - target: Face/CompanionFormat
+      # The tools' own command lines, to compare every payload and ticket with.
+      - target: Haptic/HapticComposerCLI
+        link: false
+      - target: Terrain/TerrainStudioCLI
+        link: false
+      - target: Light/NeuralLightStudioCLI
+        link: false
+      - target: Skin/NeuralSkinStudioCLI
+        link: false
+      - target: Voxel/VoxelOctreeBakerCLI
+        link: false
+      - target: Motion/NeuralMotionStudioCLI
+        link: false
+      - target: Face/FaceAnimationStudioCLI
+        link: false
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.link-tests
+        # Neural Light and Voxel Octree Baker have C++ inside.
+        OTHER_LDFLAGS: $(inherited) -lc++
+    scheme:
+      testTargets: [LinkModuleTests]
+      environmentVariables:
+        # A test that forgets its temporary channel must fail here instead of reaching a running game.
+        STUDIO_LINK_ROOT: /var/empty/no-studio-link

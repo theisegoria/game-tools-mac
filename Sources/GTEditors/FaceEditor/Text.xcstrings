@@ -1,0 +1,546 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "A .faceproject file to copy, with its history": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "コピーする.faceprojectファイル（履歴を含む）"
+          }
+        }
+      }
+    },
+    "A .facestyle file": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": ".facestyleファイル"
+          }
+        }
+      }
+    },
+    "A .json file with things to look at": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "視線の対象が入った.jsonファイル"
+          }
+        }
+      }
+    },
+    "A .json file with timed reactions": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "時刻付きのリアクションが入った.jsonファイル"
+          }
+        }
+      }
+    },
+    "A Japanese reading in kana to time without a recording": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "録音なしで時刻を付ける、かなの読み"
+          }
+        }
+      }
+    },
+    "A speech-info .json file with the times of the sounds; the tool's sample line if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "音の時刻が入ったspeech-infoの.jsonファイル。省略するとツールのサンプルのセリフ"
+          }
+        }
+      }
+    },
+    "Another number gives other blinks and glances": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "数値を変えると、まばたきと視線の動きが変わります"
+          }
+        }
+      }
+    },
+    "Blink contact": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "まぶたの接触"
+          }
+        }
+      }
+    },
+    "Change one control, mouth shape or gaze setting of a face project": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "フェイスプロジェクトの設定、口の形、視線の設定を1つ変更"
+          }
+        }
+      }
+    },
+    "Check that a face project opens, keeps a sound history and gives a face track the tool can read": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "フェイスプロジェクトが開けること、履歴が正常なこと、ツールで読めるフェイストラックを書き出せることを確認"
+          }
+        }
+      }
+    },
+    "Face project": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "フェイスプロジェクト"
+          }
+        }
+      }
+    },
+    "Folder inside Exports": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Exports内のフォルダ"
+          }
+        }
+      }
+    },
+    "Frame range": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "フレーム"
+          }
+        }
+      }
+    },
+    "Head": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "頭部"
+          }
+        }
+      }
+    },
+    "Kana": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "かな"
+          }
+        }
+      }
+    },
+    "Line": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "セリフ"
+          }
+        }
+      }
+    },
+    "Lip contact": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "唇の接触"
+          }
+        }
+      }
+    },
+    "Longest side in pixels": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "長辺のピクセル数"
+          }
+        }
+      }
+    },
+    "Make a face project from a timed line of speech or a kana reading, or copy in an existing .faceproject file": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "時刻付きのセリフまたはかなの読みからフェイスプロジェクトを作成、または既存の.faceprojectファイルをコピー"
+          }
+        }
+      }
+    },
+    "Make a small picture of one moment of a face project": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "フェイスプロジェクトの一場面の小さな画像を作成"
+          }
+        }
+      }
+    },
+    "NPCVoice is not linked. Open a speech-info file and attach its spoken WAV.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NPCVoice's voice files do not open here yet. Open a speech-info file and attach a 16-bit mono WAV at 24 kHz."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NPCVoiceの音声ファイルはまだここでは開けません。speech-infoファイルを開き、16ビット、モノラル、24 kHzのWAVを追加してください。"
+          }
+        }
+      }
+    },
+    "Name of the file; the asset's name if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ファイルの名前（省略時はアセット名）"
+          }
+        }
+      }
+    },
+    "Name of the new asset": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新しいアセットの名前"
+          }
+        }
+      }
+    },
+    "Reaction type": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "種類"
+          }
+        }
+      }
+    },
+    "S-11, a fictional adult head by FaceNinja (https://faceninja.net/), under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The source release (https://huggingface.co/datasets/faceninjahq/sample-heads/tree/4b3804cf57f69fdeacd3a73899f26d7bddda4155/heads/S-11) was repacked with sparse position deltas, a smaller skin normal map, no morph normal deltas, grayscale shading inside the mouth and a two-joint head and shoulder binding.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "S-11は、FaceNinja（https://faceninja.net/）による架空の成人の頭部モデルで、CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）で提供されています。配布元のデータ（https://huggingface.co/datasets/faceninjahq/sample-heads/tree/4b3804cf57f69fdeacd3a73899f26d7bddda4155/heads/S-11）を再構成し、位置差分の疎な形式への変換、肌の法線マップの縮小、モーフの法線差分の削除、口内のグレースケールの陰影、頭と肩の2ジョイントのバインドを加えています。"
+          }
+        }
+      }
+    },
+    "S-11, a fictional adult head by FaceNinja (https://faceninja.net/), under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The source release (https://huggingface.co/datasets/faceninjahq/sample-heads/tree/4b3804cf57f69fdeacd3a73899f26d7bddda4155/heads/S-11) was repacked with sparse position deltas, a smaller skin normal map, no morph normal deltas, grayscale shading inside the mouth and a two-joint head and shoulder binding. Face Animation Studio added a face animation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "S-11は、FaceNinja（https://faceninja.net/）による架空の成人の頭部モデルで、CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）で提供されています。配布元のデータ（https://huggingface.co/datasets/faceninjahq/sample-heads/tree/4b3804cf57f69fdeacd3a73899f26d7bddda4155/heads/S-11）を再構成し、位置差分の疎な形式への変換、肌の法線マップの縮小、モーフの法線差分の削除、口内のグレースケールの陰影、頭と肩の2ジョイントのバインドを加えています。Face Animation Studioで顔のアニメーションを追加しました。"
+          }
+        }
+      }
+    },
+    "Seconds for the whole kana line; 0.15 for each mora if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "かなのセリフ全体の秒数。省略すると1モーラ0.15秒"
+          }
+        }
+      }
+    },
+    "Seconds into the line; a quarter of it if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "セリフの先頭からの秒数。省略すると全体の4分の1の位置"
+          }
+        }
+      }
+    },
+    "Sentences": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "文章"
+          }
+        }
+      }
+    },
+    "Show the line, controls, cues and history of a face project": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "フェイスプロジェクトのセリフ、設定、キュー、履歴を表示"
+          }
+        }
+      }
+    },
+    "Style": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "スタイル"
+          }
+        }
+      }
+    },
+    "Such as emotion, intensity, blink, language, gaze.pursuit or pose.E.jawOpen": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "emotion、intensity、blink、language、gaze.pursuit、pose.E.jawOpenなど"
+          }
+        }
+      }
+    },
+    "The emotion; the line's own, or neutral, if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "感情。省略するとセリフの感情、なければneutral"
+          }
+        }
+      }
+    },
+    "The face project": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "フェイスプロジェクト"
+          }
+        }
+      }
+    },
+    "The head in a glb or gltf file: the tool's mask, or a sample head; mask if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "glbまたはgltfファイルの頭部。ツールのマスク、またはサンプルの頭部。省略するとmask"
+          }
+        }
+      }
+    },
+    "The language of the sentences": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "文章の言語"
+          }
+        }
+      }
+    },
+    "The new value; default puts a mouth shape back": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新しい値。defaultで口の形を元に戻します"
+          }
+        }
+      }
+    },
+    "The same for the eyelids of S-11; fitted if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "S-11のまぶたに対する同じ設定。省略するとfitted"
+          }
+        }
+      }
+    },
+    "The spoken line as a 16-bit mono .wav at 24 kHz; NPCVoice's voice files do not open yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "セリフの音声（16ビット、モノラル、24 kHzの.wav）。NPCVoiceの音声ファイルはまだ開けません"
+          }
+        }
+      }
+    },
+    "The spoken sentences, which let the emotion rise and fall": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "セリフの文章。感情の強弱に使います"
+          }
+        }
+      }
+    },
+    "The tool's mask, or a sample head without its pictures": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ツールのマスク、またはサンプルの頭部（テクスチャなし）"
+          }
+        }
+      }
+    },
+    "This WAV has 32-bit float samples, the kind NPCVoice saves. NPCVoice's voice files do not open here yet. Attach a 16-bit mono WAV at 24 kHz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このWAVは、NPCVoiceが保存する32ビット浮動小数点形式です。NPCVoiceの音声ファイルはまだここでは開けません。16ビット、モノラル、24 kHzのWAVを追加してください。"
+          }
+        }
+      }
+    },
+    "Try Textured Bust · S-11": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try Textured Bust · S-11 by FaceNinja (CC BY 4.0)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "テクスチャ付きの胸像を試す · S-11（FaceNinja作、CC BY 4.0）"
+          }
+        }
+      }
+    },
+    "Write files a game or Blender can load from a face project": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ゲームやBlenderで読み込めるファイルをフェイスプロジェクトから書き出す"
+          }
+        }
+      }
+    },
+    "Your own .glb or .gltf head with the 52 named morph targets, in place of head": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "headの代わりに使う、名前付きの52個のモーフターゲットを持つ自分の.glbまたは.gltfの頭部"
+          }
+        }
+      }
+    },
+    "face is the whole face, visemes moves only the mouth, channels shows all 52 values": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "faceは顔全体、visemesは口だけの動き、channelsは52チャンネルすべての値"
+          }
+        }
+      }
+    },
+    "facetrack is the track for games; glb and gltf are an animated head; csv and json are tables; facestyle is the style alone": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "facetrackはゲーム用のトラック、glbとgltfはアニメーション付きの頭部、csvとjsonは表、facestyleはスタイルのみ"
+          }
+        }
+      }
+    },
+    "fitted closes the lips of S-11 fully; source keeps the head's own shapes; fitted if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "fittedはS-11の唇を完全に閉じ、sourceは頭部の元の形を保ちます。省略するとfitted"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,57 @@
+name: GameTools
+include:
+  - path: targets/gametools.yml
+    relativePaths: false
+  - path: targets/material.yml
+    relativePaths: false
+  - path: targets/texture.yml
+    relativePaths: false
+  - path: targets/haptic.yml
+    relativePaths: false
+  - path: targets/terrain.yml
+    relativePaths: false
+  - path: targets/light.yml
+    relativePaths: false
+  - path: targets/voxel.yml
+    relativePaths: false
+  - path: targets/motion.yml
+    relativePaths: false
+  - path: targets/skin.yml
+    relativePaths: false
+  - path: targets/cloth.yml
+    relativePaths: false
+  - path: targets/editors.yml
+    relativePaths: false
+  - path: targets/face.yml
+    relativePaths: false
+  - path: targets/link.yml
+    relativePaths: false
+  - path: targets/app.yml
+    relativePaths: false
+options:
+  deploymentTarget:
+    macOS: "27.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+packages:
+  GTCore:
+    path: .
+  MaterialLabKit:
+    path: ../Material Lab
+  NeuralTextureStudio:
+    path: ../Neural Texture Studio
+projectReferences:
+  Haptic:
+    path: ../Haptic Composer/HapticComposer.xcodeproj
+  Terrain:
+    path: ../Terrain Studio/TerrainStudio.xcodeproj
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    ARCHS: arm64
+    MACOSX_DEPLOYMENT_TARGET: "27.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    # The studio kits import small C modules whose module maps sit in their own repositories.
+    SWIFT_INCLUDE_PATHS: '"$(SRCROOT)/../Haptic Composer/Config" "$(SRCROOT)/../Terrain Studio/Runtime"'

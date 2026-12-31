@@ -1,0 +1,468 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "A .json file with contact shapes, for the solver only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "接触形状の.jsonファイル（ソルバーでのみ使用）"
+          }
+        }
+      }
+    },
+    "A .nskinproject file to copy, with its history": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "コピーする.nskinprojectファイル（履歴を含む）"
+          }
+        }
+      }
+    },
+    "A rigged .glb or .gltf character; the sample arm if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "リグ付きの.glbまたは.gltfキャラクター（省略時はサンプルの腕）"
+          }
+        }
+      }
+    },
+    "A training job was requested. Its results appear here when it is finished.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "学習ジョブを依頼しました。完了すると、ここに結果が表示されます。"
+          }
+        }
+      }
+    },
+    "Also make the corrected body cache, a full cycle at 60 Hz, which can be large": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "補正済みボディキャッシュも作成する（60 Hzで1周期分、サイズが大きくなることがあります）"
+          }
+        }
+      }
+    },
+    "Also make the model with elastic contacts": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "弾性接触付きのモデルも作成する"
+          }
+        }
+      }
+    },
+    "Bend": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "曲げ角度"
+          }
+        }
+      }
+    },
+    "Bend in degrees; the project's own if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "曲げ角度（度、省略時はプロジェクトの値）"
+          }
+        }
+      }
+    },
+    "Change one setting of a skin project": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "スキンプロジェクトの設定を1つ変更する"
+          }
+        }
+      }
+    },
+    "Check that a skin project opens, keeps a sound history and can be solved at its bend. Nothing is trained": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "スキンプロジェクトが開けるか、履歴が正しいか、設定した曲げ角度で計算できるかを確認する。学習は行いません"
+          }
+        }
+      }
+    },
+    "Cloth cache": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "クロス用キャッシュ"
+          }
+        }
+      }
+    },
+    "Formats": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "形式"
+          }
+        }
+      }
+    },
+    "Game Tools trains in a job that waits for approval. Save the project, then use skin.train.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Game Toolsでは、承認を待つジョブで学習します。プロジェクトを保存してから、skin.trainを実行してください。"
+          }
+        }
+      }
+    },
+    "Make a skin project for one joint that bends around one axis, or copy in an existing .nskinproject file": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1つの軸で曲がる1つの関節のスキンプロジェクトを作る、または既存の.nskinprojectファイルをコピーする"
+          }
+        }
+      }
+    },
+    "Make a small picture of a skin project, or of a training's learned skin. Nothing is trained": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "スキンプロジェクト、または学習済みスキンの小さな画像を作る。学習は行いません"
+          }
+        }
+      }
+    },
+    "Mean error mm": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "平均誤差（mm）"
+          }
+        }
+      }
+    },
+    "Mesh": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "メッシュ"
+          }
+        }
+      }
+    },
+    "Model bytes": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "モデルのサイズ"
+          }
+        }
+      }
+    },
+    "Name of the new training; the project's name if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新しい学習結果の名前（省略時はプロジェクト名）"
+          }
+        }
+      }
+    },
+    "Paint marks": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ペイントの数"
+          }
+        }
+      }
+    },
+    "Show the joint, the settings and the runs of a skin project, or the results of a training": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "スキンプロジェクトの関節、設定、学習履歴、または学習結果を表示する"
+          }
+        }
+      }
+    },
+    "Skin": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "スキン"
+          }
+        }
+      }
+    },
+    "Skintraining": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "スキンの学習結果"
+          }
+        }
+      }
+    },
+    "Solver, not the learned skin. Train with skin.train.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ソルバーの結果です。学習済みスキンではありません。学習にはskin.trainを使います。"
+          }
+        }
+      }
+    },
+    "Such as bend, stiffness, cell, joint, axis or guardedTraining": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "bend、stiffness、cell、joint、axis、guardedTrainingなど"
+          }
+        }
+      }
+    },
+    "The dent release study trains a model first, so it is not available here. Use it in Neural Skin Studio.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "へこみの復元の検証は先にモデルを学習するため、ここでは使用できません。Neural Skin Studioで使用してください。"
+          }
+        }
+      }
+    },
+    "The finished training was made without this output. Use skin.train again and turn on elastic or cloth.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "完了した学習結果に、この出力は含まれていません。elasticまたはclothをオンにして、もう一度skin.trainを実行してください。"
+          }
+        }
+      }
+    },
+    "The new value": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新しい値"
+          }
+        }
+      }
+    },
+    "The one axis it bends around": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "曲げの軸（1つだけ）"
+          }
+        }
+      }
+    },
+    "The skin project": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "スキンプロジェクト"
+          }
+        }
+      }
+    },
+    "The skin project or training": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "スキンプロジェクトまたは学習結果"
+          }
+        }
+      }
+    },
+    "The skin project to train": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "学習するスキンプロジェクト"
+          }
+        }
+      }
+    },
+    "The training, or the skin project for obj": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "学習結果、objの場合はスキンプロジェクト"
+          }
+        }
+      }
+    },
+    "These game files need a newly trained model, so they are not available here. Use Neural Skin Studio.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このゲーム用ファイルには新しく学習したモデルが必要なため、ここでは使用できません。Neural Skin Studioを使用してください。"
+          }
+        }
+      }
+    },
+    "These settings already have a finished training. Its results are shown here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この設定には完了した学習結果があります。結果はここに表示されています。"
+          }
+        }
+      }
+    },
+    "These settings have no finished training. Choose Train, then Start Run.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この設定には完了した学習結果がありません。「学習」を選び、「学習開始」を押してください。"
+          }
+        }
+      }
+    },
+    "Train the correction for the skin's one joint and one axis. It can be stopped but not resumed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1つの関節、1つの軸についてスキンの補正を学習する。停止はできますが、再開はできません"
+          }
+        }
+      }
+    },
+    "Training runs": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "学習履歴"
+          }
+        }
+      }
+    },
+    "What to show of a project: two plain blends, or the solver's result. A training always shows the learned skin": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "プロジェクトの表示内容：2種類の単純なブレンド、またはソルバーの結果。学習結果では常に学習済みスキンを表示します"
+          }
+        }
+      }
+    },
+    "Which joint of the character bends, counted from 0. Only this one is corrected": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "曲げる関節の番号（0から）。補正するのはこの関節だけです"
+          }
+        }
+      }
+    },
+    "Write files a game can load from a finished training, or the solver's pose of a skin project as OBJ": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "完了した学習結果からゲームで読み込めるファイルを書き出す。スキンプロジェクトの場合はソルバーのポーズをOBJで書き出す"
+          }
+        }
+      }
+    },
+    "nskinmodel for a training and obj for a skin project if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "省略時、学習結果はnskinmodel、スキンプロジェクトはobj"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

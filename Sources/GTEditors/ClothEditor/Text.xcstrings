@@ -1,0 +1,127 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ in this project is a link, so the project can't be saved here. Replace the link with the file.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このプロジェクトの%@はリンクなので、ここでは保存できません。リンクを実際のファイルに置き換えてください。"
+          }
+        }
+      }
+    },
+    "A finished training fits this project.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このプロジェクトに合う学習結果があります。"
+          }
+        }
+      }
+    },
+    "Game Tools runs trainings as jobs. Open Jobs in the activity bar to see them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Game Toolsでは学習をジョブとして実行します。アクティビティバーの「ジョブ」で確認できます。"
+          }
+        }
+      }
+    },
+    "Game Tools trains in a job that waits for approval. Save the project, then use cloth.train.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Game Toolsの学習は承認を待つジョブで行います。プロジェクトを保存してからcloth.trainを使ってください。"
+          }
+        }
+      }
+    },
+    "More": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "その他"
+          }
+        }
+      }
+    },
+    "Problem": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "問題"
+          }
+        }
+      }
+    },
+    "Save with Command-S": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "保存はCommand-Sで行います"
+          }
+        }
+      }
+    },
+    "These settings already have a finished training. Choose Use This Model.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この設定の学習はすでに完了しています。「このモデルを使う」を選んでください。"
+          }
+        }
+      }
+    },
+    "This cloth project can't be opened: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この布プロジェクトを開けません: %@"
+          }
+        }
+      }
+    },
+    "Training runs as a job in Game Tools. Its result appears here when it is finished.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "学習はGame Toolsのジョブとして実行されます。完了すると結果がここに表示されます。"
+          }
+        }
+      }
+    },
+    "Use This Model": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このモデルを使う"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

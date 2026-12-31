@@ -1,0 +1,90 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "automatic-gradient": "extended-srgb:0.13300,0.15700,0.23500,1.00000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "automatic-gradient": "extended-srgb:0.06300,0.07500,0.12000,1.00000"
+      }
+    },
+    {
+      "appearance": "tinted",
+      "value": "system-dark"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Button",
+      "layers": [
+        {
+          "image-name": "5 Pearl.svg",
+          "name": "Pearl",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "appearance": "tinted",
+              "value": "system-light"
+            }
+          ]
+        },
+        {
+          "image-name": "4 Ring.svg",
+          "name": "Ring",
+          "glass": true
+        }
+      ],
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.3
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      },
+      "specular": true
+    },
+    {
+      "name": "Cross",
+      "layers": [
+        {
+          "image-name": "3 Arrows.svg",
+          "name": "Arrows",
+          "glass": false,
+          "opacity": 0.85
+        },
+        {
+          "image-name": "2 Pieces.svg",
+          "name": "Pieces",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "appearance": "tinted",
+              "value": "system-light"
+            }
+          ]
+        },
+        {
+          "image-name": "1 Walls.svg",
+          "name": "Walls",
+          "glass": false
+        }
+      ],
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.3
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      },
+      "specular": true
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

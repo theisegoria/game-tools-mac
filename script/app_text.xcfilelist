@@ -1,0 +1,28 @@
+# Text catalogs of the app, one path on each line, merged in this order by merge_strings.py.
+# A tool's *_text.py comes right before its catalog and leaves out what the catalogs above already say.
+$(SRCROOT)/Sources/App/Resources/Localizable.xcstrings
+$(SRCROOT)/Sources/GTEditors/HapticEditor/haptic_text.py
+$(SRCROOT)/../Haptic Composer/App/Localizable.xcstrings
+$(SRCROOT)/Sources/GTEditors/TerrainEditor/terrain_text.py
+$(SRCROOT)/../Terrain Studio/App/Localizable.xcstrings
+$(SRCROOT)/Sources/GTEditors/TerrainEditor/Text.xcstrings
+$(SRCROOT)/Sources/GTEditors/LightEditor/light_text.py
+$(SRCROOT)/../Neural Light Studio/App/Localizable.xcstrings
+$(SRCROOT)/Sources/GTEditors/LightEditor/Text.xcstrings
+$(SRCROOT)/Sources/GTEditors/SkinEditor/skin_text.py
+$(SRCROOT)/../Neural Skin Studio/App/Localizable.xcstrings
+$(SRCROOT)/Sources/GTEditors/SkinEditor/Text.xcstrings
+$(SRCROOT)/Sources/GTEditors/VoxelEditor/voxel_text.py
+$(SRCROOT)/../Voxel Octree Baker/App/Localizable.xcstrings
+$(SRCROOT)/Sources/GTEditors/VoxelEditor/Text.xcstrings
+$(SRCROOT)/Sources/GTEditors/MotionEditor/motion_text.py
+$(SRCROOT)/../Neural Motion Studio/App/Localizable.xcstrings
+$(SRCROOT)/Sources/GTEditors/MotionEditor/Text.xcstrings
+$(SRCROOT)/Sources/GTEditors/FaceEditor/face_text.py
+$(SRCROOT)/../Face Animation Studio/App/Localizable.xcstrings
+$(SRCROOT)/Sources/GTEditors/FaceEditor/Text.xcstrings
+$(SRCROOT)/Sources/GTEditors/ClothEditor/cloth_text.py
+$(SRCROOT)/../Neural Cloth Studio/Sources/NeuralClothStudio/Resources/Localizable.xcstrings
+$(SRCROOT)/Sources/GTEditors/ClothEditor/Text.xcstrings
+$(SRCROOT)/Sources/GTModules/ClothModule/Text.xcstrings
+$(SRCROOT)/Sources/GTModules/LinkModule/Text.xcstrings

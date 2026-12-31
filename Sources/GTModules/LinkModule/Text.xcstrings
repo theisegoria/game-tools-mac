@@ -1,0 +1,116 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Allow a new terrain, which changes play and not only looks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "見た目だけでなくゲームプレイも変える新しい地形の送信を許可"
+          }
+        }
+      }
+    },
+    "Changes play" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ゲームプレイを変更"
+          }
+        }
+      }
+    },
+    "Id" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ID"
+          }
+        }
+      }
+    },
+    "Number" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "番号"
+          }
+        }
+      }
+    },
+    "Send an asset to a game that is running on this Mac" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "このMacで動作中のゲームにアセットを送信"
+          }
+        }
+      }
+    },
+    "Show what was last sent to a game, and whether the game took it" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ゲームに最後に送信した内容と、ゲームが受け取ったかどうかを表示"
+          }
+        }
+      }
+    },
+    "The channel the game listens on" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ゲームが受信するチャンネル"
+          }
+        }
+      }
+    },
+    "The id the game knows it by. Otherwise the asset's name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ゲーム側でのID。省略時はアセットの名前"
+          }
+        }
+      }
+    },
+    "The number from link.send. Otherwise the last one" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "link.sendが返した番号。省略時は最後の番号"
+          }
+        }
+      }
+    },
+    "What to send. Otherwise what the tool itself sends" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "送信する内容。省略時はツール自体が送信するもの"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

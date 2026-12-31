@@ -1,0 +1,270 @@
+# An app that shows the Neural Light Studio editor uses `templates: [LightEditorApp]`. It brings the tool's shaders as LightShaders.bundle,
+# because every studio gives its shaders the same names and one app has one default library.
+# The app must also merge the tool's text into its own (see "Merge text" in LightEditorTestHost) and
+# declare the .nlightproject and .lightreference types (see the host's Info.plist).
+projectReferences:
+  Light:
+    path: ../Neural Light Studio/NeuralLightStudio.xcodeproj
+targetTemplates:
+  # The kit's clang modules sit in its own repository. Every target that imports the kit needs both folders.
+  LightKitUser:
+    settings:
+      base:
+        SWIFT_INCLUDE_PATHS: $(inherited) "$(SRCROOT)/../Neural Light Studio/Config" "$(SRCROOT)/../Neural Light Studio/Runtime"
+  # The decoder files that the tool copies into every bake. It looks for them in Resources/Runtime.
+  LightDecoders:
+    sources:
+      - path: ../Neural Light Studio/Runtime/nlight_decoder.h
+        buildPhase:
+          copyFiles:
+            destination: resources
+            subpath: Runtime
+      - path: ../Neural Light Studio/Runtime/nlight_decode.metal
+        buildPhase:
+          copyFiles:
+            destination: resources
+            subpath: Runtime
+  # What the editor and light.bake need inside an app. The app itself lists the libraries with those of the other tools.
+  LightEditorResources:
+    templates: [LightDecoders]
+    sources:
+      # The examples that the geometry states sheet offers.
+      - path: ../Neural Light Studio/Examples/Shutters.nlightproject
+        buildPhase: resources
+      - path: ../Neural Light Studio/Examples/Screen.nlightproject
+        buildPhase: resources
+      - path: ../Neural Light Studio/Examples/ScreenRig.nlightproject
+        buildPhase: resources
+      - path: ../Neural Light Studio/Examples/Gallery.nlightproject
+        buildPhase: resources
+    dependencies:
+      - target: LightShaders
+  LightEditorApp:
+    templates: [LightKitUser, LightEditorResources]
+    dependencies:
+      - target: LightEditor
+      - target: Light/NeuralLightStudioKit
+      - target: Light/NeuralLightStudioCompanionFormat
+targets:
+  LightModule:
+    type: library.static
+    platform: macOS
+    templates: [LightKitUser]
+    sources:
+      - Sources/GTModules/LightModule
+      # For the command-line tool where it is built, outside an app.
+      - path: ../Neural Light Studio/Runtime/nlight_decoder.h
+        buildPhase:
+          copyFiles:
+            destination: productsDirectory
+            subpath: Runtime
+      - path: ../Neural Light Studio/Runtime/nlight_decode.metal
+        buildPhase:
+          copyFiles:
+            destination: productsDirectory
+            subpath: Runtime
+    dependencies:
+      - package: GTCore
+        product: GTCore
+      - target: Light/NeuralLightStudioKit
+      - target: Light/NeuralLightStudioCompanionFormat
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        # Nothing here is used from Objective-C, and the script sandbox forbids copying the header.
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: ""
+        # The editor compiles LightBake.swift too, where the tool's own files call the kit StudioKit.
+        OTHER_SWIFT_FLAGS: "$(inherited) -module-alias StudioKit=NeuralLightStudioKit"
+        OTHER_LDFLAGS: "$(inherited) -lc++"
+  # A worker with only this module, so the tests can run a bake in a process of its own.
+  LightTestWorker:
+    type: tool
+    platform: macOS
+    templates: [LightKitUser]
+    sources: [Tests/LightModuleTests/Worker]
+    dependencies:
+      - target: LightModule
+      - package: GTCore
+        product: GTCore
+      - target: Light/NeuralLightStudioKit
+      - target: Light/NeuralLightStudioCompanionFormat
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.light-test-worker
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+        OTHER_LDFLAGS: "$(inherited) -lc++"
+  LightModuleTests:
+    type: bundle.unit-test
+    platform: macOS
+    templates: [LightKitUser, LightDecoders]
+    sources:
+      - path: Tests/LightModuleTests
+        excludes: [Worker]
+      - path: Tests/ModuleTestSupport
+    dependencies:
+      - target: LightModule
+      - target: LightTestWorker
+        link: false
+      - package: GTCore
+        product: GTCore
+      - target: Light/NeuralLightStudioKit
+      - target: Light/NeuralLightStudioCompanionFormat
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.light-tests
+        OTHER_LDFLAGS: "$(inherited) -lc++"
+    scheme:
+      testTargets: [LightModuleTests]
+  LightShaders:
+    type: bundle
+    platform: macOS
+    sources: [../Neural Light Studio/App/Scene.metal]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.light-shaders
+        # It holds no program. The app that contains it signs it as a resource.
+        CODE_SIGNING_ALLOWED: NO
+        SKIP_INSTALL: YES
+  LightEditor:
+    type: library.static
+    platform: macOS
+    templates: [LightKitUser]
+    sources:
+      - path: ../Neural Light Studio/App
+        includes: ["*.swift"]
+        # iPhone pairing needs the network and the Keychain, and importing a capture opens a document window.
+        excludes: ["StudioApp.swift", "GameLinkButton.swift", "CompanionLinkUI.swift", "CaptureImport.swift"]
+      - path: Sources/GTEditors/LightEditor
+        includes: ["*.swift"]
+      # The same stand-ins for SwiftUI's scene storage and undo manager.
+      - path: Sources/GTEditors/HapticEditor/ToolBridge.swift
+      # Reads a finished bake.
+      - path: Sources/GTModules/LightModule/LightBake.swift
+      # What all hosted editors share, and what the seven with one kind of document share.
+      - path: Sources/GTEditors/Shared
+      - path: Sources/GTEditors/SharedStudio
+    dependencies:
+      - target: Light/NeuralLightStudioKit
+      - target: Light/NeuralLightStudioCompanionFormat
+    buildRules:
+      - name: Use the shaders in LightShaders.bundle
+        # No folder with spaces here: Xcode splits this at spaces, and the rule would silently never run.
+        filePattern: "*/App/Viewport.swift"
+        # Copies the file with its one line that loads shaders changed. Inline, because the sandbox lets a rule read only its input.
+        script: |
+          set -e
+          if [ "$(grep -c 'gpu\.makeDefaultLibrary()' "$SCRIPT_INPUT_FILE")" != 1 ]; then
+            echo "error: Neural Light Studio loads its shaders in another way now. Look at LightShaders.swift."
+            exit 1
+          fi
+          { echo "#sourceLocation(file: \"$SCRIPT_INPUT_FILE\", line: 1)"
+            sed 's/gpu\.makeDefaultLibrary()/lightShaderLibrary(gpu)/' "$SCRIPT_INPUT_FILE"
+            printf '\nlet lightViewportIsChanged = true\n'; } > "$SCRIPT_OUTPUT_FILE_0"
+        outputFiles: ["$(DERIVED_FILE_DIR)/LightViewport.swift"]
+        runOncePerArchitecture: false
+      - name: Open on the scene until there is a bake
+        filePattern: "*/App/Editor.swift"
+        # The tool trains when it opens Compare. Here nothing trains by itself, so Compare would be black and say that a bake failed.
+        script: |
+          set -e
+          text="$(cat "$SCRIPT_INPUT_FILE")"
+          change() {
+            if [ "$(printf '%s\n' "$text" | grep -cF -- "$1")" != 1 ]; then
+              echo "error: $SCRIPT_INPUT_FILE should have this line once: $1. Neural Light Studio changed. Look at targets/light.yml."
+              exit 1
+            fi
+            text="$(printf '%s\n' "$text" | OLD="$1" NEW="$2" perl -pe 's/\Q$ENV{OLD}\E/$ENV{NEW}/')"
+          }
+          change '@State private var desk = Desk.compare' '@State private var desk = BakeShelf.shared.isEmpty ? Desk.scene : .compare'
+          change 'status = String(localized:"Bake failed")' 'status = String(localized:"Nothing to show")'
+          printf '#sourceLocation(file: "%s", line: 1)\n%s\nlet lightEditorIsChanged = true\n' "$SCRIPT_INPUT_FILE" "$text" > "$SCRIPT_OUTPUT_FILE_0"
+        outputFiles: ["$(DERIVED_FILE_DIR)/LightEditorCopy.swift"]
+        runOncePerArchitecture: false
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: ""
+        OTHER_SWIFT_FLAGS: "$(inherited) -module-alias StudioKit=NeuralLightStudioKit -module-alias CompanionFormat=NeuralLightStudioCompanionFormat"
+        OTHER_LDFLAGS: "$(inherited) -lc++"
+  # Runs only as the host of LightEditorTests, with no window and no Dock icon.
+  # It holds Haptic Composer's editor too, because the app has both.
+  LightEditorTestHost:
+    type: application
+    platform: macOS
+    templates: [LightEditorApp]
+    sources:
+      - path: Tests/LightEditorTests/Host
+      # Haptic Composer's shaders are the app's default library.
+      - path: ../Haptic Composer/App/Scene.metal
+    dependencies:
+      - target: LightModule
+      - package: GTCore
+        product: GTCore
+      - target: HapticEditor
+      - target: Haptic/HapticComposerKit
+    postBuildScripts:
+      - name: Merge text
+        script: |
+          set -e
+          python3 "$SCRIPT_INPUT_FILE_3" "$SCRIPT_INPUT_FILE_1" "$DERIVED_FILE_DIR/Light.xcstrings" "$SCRIPT_INPUT_FILE_0"
+          python3 "$SCRIPT_INPUT_FILE_4" --compile "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH" --temp "$DERIVED_FILE_DIR" "$SCRIPT_INPUT_FILE_0" "$DERIVED_FILE_DIR/Light.xcstrings" "$SCRIPT_INPUT_FILE_2"
+        inputFiles:
+          - $(SRCROOT)/../Haptic Composer/App/Localizable.xcstrings
+          - $(SRCROOT)/../Neural Light Studio/App/Localizable.xcstrings
+          - $(SRCROOT)/Sources/GTEditors/LightEditor/Text.xcstrings
+          - $(SRCROOT)/Sources/GTEditors/LightEditor/light_text.py
+          - $(SRCROOT)/script/merge_strings.py
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.strings
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.stringsdict
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ja.lproj/Localizable.strings
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ja.lproj/Localizable.stringsdict
+          - $(DERIVED_FILE_DIR)/Localizable.xcstrings
+          - $(DERIVED_FILE_DIR)/Light.xcstrings
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.light-editor-host
+        INFOPLIST_FILE: Tests/LightEditorTests/Host/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+        ENABLE_DEBUG_DYLIB: NO
+        # Tests reach the editors' internals through this app, so keep all of them. It also shows that nothing is defined twice.
+        OTHER_LDFLAGS: "$(inherited) -all_load -lc++"
+        DEAD_CODE_STRIPPING: NO
+  LightEditorTests:
+    type: bundle.unit-test
+    platform: macOS
+    templates: [LightKitUser]
+    sources:
+      - path: Tests/LightEditorTests
+        excludes: [Host]
+    dependencies:
+      - target: LightEditorTestHost
+      - target: LightEditor
+        link: false
+      - target: LightModule
+        link: false
+      - target: HapticEditor
+        link: false
+      - package: GTCore
+        product: GTCore
+        link: false
+      - target: Light/NeuralLightStudioKit
+        link: false
+      - target: Light/NeuralLightStudioCompanionFormat
+        link: false
+      - target: Haptic/HapticComposerKit
+        link: false
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.light-editor-tests
+        # Otherwise the bundle asks for a second NSApplication, which crashes.
+        INFOPLIST_KEY_NSPrincipalClass: ""
+        # The tests name each kit in full. The aliases only let them read the editors, which were built with their own.
+        OTHER_SWIFT_FLAGS: "$(inherited) -module-alias CompanionFormat=NeuralLightStudioCompanionFormat"
+    scheme:
+      testTargets: [LightEditorTests]

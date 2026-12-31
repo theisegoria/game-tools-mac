@@ -1,0 +1,19 @@
+{
+  "name": "generic",
+  "upAxis": "y",
+  "units": "m",
+  "formats": {
+    "material": ["glb", "materialx"],
+    "ntex": ["source", "png"],
+    "cloth": ["nclothmodel", "glb"],
+    "face": ["facetrack", "glb"],
+    "haptic": ["tactilelibrary"],
+    "lightbake": ["nlight"],
+    "motion": ["nmotion", "glb"],
+    "motionrun": ["nmotion"],
+    "skintraining": ["nskinmodel", "glb"],
+    "terrain": ["terrain", "maps"],
+    "voxelbake": ["svo"]
+  },
+  "layout": "{kind}/{name}"
+}

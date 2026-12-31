@@ -1,0 +1,37 @@
+targets:
+  MaterialModule:
+    type: library.static
+    platform: macOS
+    sources: [Sources/GTModules/MaterialModule]
+    dependencies:
+      - package: GTCore
+        product: GTCore
+      - package: MaterialLabKit
+        product: MaterialLabKit
+      - package: MaterialLabKit
+        product: MaterialLabCore
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        # Nothing here is used from Objective-C, and copying the header is not allowed in the script sandbox.
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: ""
+        # Xcode gives a static library no module map for the package's C core.
+        OTHER_SWIFT_FLAGS: $(inherited) -Xcc "-fmodule-map-file=$(OBJROOT)/GeneratedModuleMaps/MaterialLabCore.modulemap"
+  MaterialModuleTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests/MaterialModuleTests, Tests/ModuleTestSupport]
+    dependencies:
+      - target: MaterialModule
+      - package: GTCore
+        product: GTCore
+      - package: MaterialLabKit
+        product: MaterialLabKit
+      - package: MaterialLabKit
+        product: MaterialLabCore
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.material-tests
+    scheme:
+      testTargets: [MaterialModuleTests]

@@ -1,0 +1,152 @@
+{
+  "algorithm_version" : "1.7.0",
+  "bundle_kind" : "pbr-material-bundle",
+  "category" : "uncategorized",
+  "estimation_notice" : "Geometry and reflectance maps are estimates, not measured surface properties.",
+  "maps" : {
+    "albedo" : {
+      "file" : "albedo.png",
+      "height" : 512,
+      "pixel_format" : "rgba8_srgb_png",
+      "provenance" : "source_color_resampled_srgb",
+      "sha256" : "a6788346a8494d370fd15a667fd8be2f4939347e47797f83b45e12cabc08f0ad",
+      "width" : 512
+    },
+    "ao" : {
+      "file" : "ao.png",
+      "height" : 512,
+      "pixel_format" : "rgba8_linear_png",
+      "provenance" : "derived_from_estimated_pseudo_height",
+      "sha256" : "1e87e72a93310e6096ffb003d4552771d02403bc92143885d0d818935b6aa2e3",
+      "width" : 512
+    },
+    "cavity" : {
+      "file" : "cavity.png",
+      "height" : 512,
+      "pixel_format" : "rgba8_linear_png",
+      "provenance" : "derived_from_estimated_pseudo_height",
+      "sha256" : "5ad8227aacaa13dadef3f8dcdf641434d400c9af93bb8ff99a4ec742754f40ed",
+      "width" : 512
+    },
+    "convexity" : {
+      "file" : "convexity.png",
+      "height" : 512,
+      "pixel_format" : "rgba8_linear_png",
+      "provenance" : "derived_from_estimated_pseudo_height",
+      "sha256" : "1016d244d8aa8b09390fd3fccddd259eea433236cbe9dbf82eeeb9c85e9319ad",
+      "width" : 512
+    },
+    "edge" : {
+      "file" : "edge.png",
+      "height" : 512,
+      "pixel_format" : "rgba8_linear_png",
+      "provenance" : "derived_from_estimated_pseudo_height",
+      "sha256" : "056ffb0e0536483d12bc2f8be60ff867377221bc947b3c2a16ca6fc1adca82f6",
+      "width" : 512
+    },
+    "height" : {
+      "file" : "height.png",
+      "height" : 512,
+      "pixel_format" : "r16_unorm_png",
+      "provenance" : "pseudo_height_estimated_from_color",
+      "sha256" : "2425957a0e149566ba60c848ba8b528c3890d695febfc15a30d8a2121db11d26",
+      "width" : 512
+    },
+    "normal" : {
+      "file" : "normal.png",
+      "height" : 512,
+      "pixel_format" : "rgba8_linear_png",
+      "provenance" : "derived_from_estimated_pseudo_height",
+      "sha256" : "4dc6b27276e115213ad4da8fb70212bd26da436a08309ebd29bfb7ba14d24b63",
+      "width" : 512
+    },
+    "roughness" : {
+      "file" : "roughness.png",
+      "height" : 512,
+      "pixel_format" : "rgba8_linear_png",
+      "provenance" : "artist_prior_with_estimated_variation",
+      "sha256" : "e1a6ea2bb51cf7ce7acedb3974a93fba688880eb24190ba7e6f91c482403fc74",
+      "width" : 512
+    },
+    "slope" : {
+      "file" : "slope.png",
+      "height" : 512,
+      "pixel_format" : "rgba8_linear_png",
+      "provenance" : "derived_from_estimated_pseudo_height",
+      "sha256" : "2f3827302a9899450f0be6a0c938370b81bb8744e2d59a5dedfc88dbb7c28256",
+      "width" : 512
+    }
+  },
+  "material_id" : "Brick wall-e0846b289230",
+  "normal_convention" : "+Y",
+  "recipe" : {
+    "albedo_equalize" : 0.25,
+    "albedo_repair" : "off",
+    "ao_radius_pixels" : 12,
+    "ao_strength" : 1.2,
+    "assigned_metalness" : 0,
+    "assigned_metalness_enabled" : false,
+    "baked_light_removal" : 1,
+    "bent_normal_enabled" : false,
+    "detail_evenness" : 0,
+    "guide_normal_weight" : 0,
+    "height_polarity" : 1,
+    "height_strength" : 0.28000000000000003,
+    "learned_form_amplitude" : 1,
+    "material_preset" : "red-brick",
+    "mid_relief_share" : 0.34999999999999998,
+    "normal_strength" : 1,
+    "normal_y_down" : false,
+    "preset" : "stone",
+    "roughness_albedo_limit" : 0.45000000000000001,
+    "roughness_base" : 0.81999999999999995,
+    "roughness_variation" : 0.34999999999999998,
+    "seamless_blend" : 0,
+    "seamless_mode" : "cut",
+    "substrate_relief" : 0,
+    "tile_metres" : 0,
+    "tile_wrap" : true
+  },
+  "relief" : {
+    "baked_lighting" : -1,
+    "baked_lighting_removed" : 0,
+    "detail_polarity" : 1,
+    "height_span_tile_widths" : 0.00672413,
+    "height_wrap_seam_ratio" : 7.2899700000000003,
+    "learned_detail_correlation" : 0,
+    "learned_form_rms_slope" : 0,
+    "learned_form_share" : 0,
+    "mid_relief_share_after" : 0.51387000000000005,
+    "mid_relief_share_before" : 0.51387000000000005,
+    "rms_slope" : 0.38181799999999999,
+    "roughness_albedo_correlation_after" : -0.30676599999999998,
+    "roughness_albedo_correlation_before" : -0.30676599999999998
+  },
+  "runtime_admitted" : false,
+  "schema_version" : 1,
+  "seam_metrics" : {
+    "albedo_value_delta" : 0.177064,
+    "height_gradient_delta" : 0.084562700000000005,
+    "height_value_delta" : 0.53755600000000003
+  },
+  "semantic_label" : "Brick wall",
+  "source" : {
+    "color_space" : "sRGB",
+    "input_dimensions" : [
+      512,
+      512
+    ],
+    "origin" : "Imported file",
+    "path" : "bricks.png",
+    "sha256" : "e0846b28923033b50680974363db874f79e15c6b1c00ef1d26b00b00df853de1",
+    "source_kind" : "photograph",
+    "working_image" : {
+      "alpha" : "straight_after_unpremultiply",
+      "color_conversion" : "tagged_input_to_sRGB_RGBA8",
+      "crop" : "none",
+      "height" : 512,
+      "resample" : "CoreGraphics_high_quality",
+      "width" : 512
+    }
+  }
+}

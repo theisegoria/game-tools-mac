@@ -1,0 +1,17 @@
+{
+  "name": "blender",
+  "upAxis": "z",
+  "units": "m",
+  "formats": {
+    "material": ["glb", "blender"],
+    "ntex": ["png"],
+    "cloth": ["glb"],
+    "face": ["glb"],
+    "motion": ["glb"],
+    "skin": ["obj"],
+    "skintraining": ["glb"],
+    "terrain": ["terrain"],
+    "voxel": ["mesh"]
+  },
+  "layout": "{kind}/{name}"
+}

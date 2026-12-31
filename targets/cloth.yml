@@ -1,0 +1,229 @@
+# Neural Cloth Studio's commands. The app and the command line list `target: ClothModule` and the product NeuralClothKit.
+# The app must also merge Sources/GTModules/ClothModule/Text.xcstrings into its text and declare the .nclothproject type.
+packages:
+  NeuralClothStudio:
+    path: ../Neural Cloth Studio
+targets:
+  ClothModule:
+    type: library.static
+    platform: macOS
+    sources:
+      - path: Sources/GTModules/ClothModule
+        excludes: ["*.xcstrings"]
+    dependencies:
+      - package: GTCore
+        product: GTCore
+      - package: NeuralClothStudio
+        product: NeuralClothKit
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        # Nothing here is used from Objective-C, and the script sandbox forbids copying the header.
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: ""
+  # A worker with only this module, so the tests can run a training in a process of its own.
+  ClothTestWorker:
+    type: tool
+    platform: macOS
+    sources: [Tests/ClothModuleTests/Worker]
+    dependencies:
+      - target: ClothModule
+      - package: GTCore
+        product: GTCore
+      - package: NeuralClothStudio
+        product: NeuralClothKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.cloth-test-worker
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+  # The tool's own command line, only for the tests to compare exports with.
+  ClothCLI:
+    type: tool
+    platform: macOS
+    sources: ["../Neural Cloth Studio/Sources/neural-cloth"]
+    dependencies:
+      - package: NeuralClothStudio
+        product: NeuralClothKit
+    settings:
+      base:
+        PRODUCT_NAME: neural-cloth
+        PRODUCT_MODULE_NAME: neural_cloth
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.cloth-cli
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+  ClothModuleTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/ClothModuleTests
+        excludes: [Worker]
+      - path: Tests/ModuleTestSupport
+    dependencies:
+      - target: ClothModule
+      - target: ClothTestWorker
+        link: false
+      - target: ClothCLI
+        link: false
+      - package: GTCore
+        product: GTCore
+      - package: NeuralClothStudio
+        product: NeuralClothKit
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.cloth-tests
+    scheme:
+      testTargets: [ClothModuleTests]
+
+  # ---- Neural Cloth Studio's own editor. Everything below this line belongs to Sources/GTEditors/ClothEditor. ----
+  # Neural Cloth Studio's own editor. An app that shows it lists `target: ClothEditor`, the product NeuralClothKit, the tool's text
+  # (see "Merge text" in ClothEditorTestHost) and the type .nclothproject (see the host's Info.plist).
+  # The tool has no shader files of its own: RealityKit draws its garments. A test looks for new ones.
+  ClothEditor:
+    type: library.static
+    platform: macOS
+    sources:
+      - path: ../Neural Cloth Studio/Sources/NeuralClothStudio
+        includes: ["*.swift"]
+        # The app agrees on quitting with the editors itself.
+        excludes: ["NeuralClothStudioApp.swift", "QuitHandling.swift"]
+      - path: Sources/GTEditors/ClothEditor
+        includes: ["*.swift"]
+      # What all hosted editors share.
+      - path: Sources/GTEditors/Shared
+    dependencies:
+      - package: NeuralClothStudio
+        product: NeuralClothKit
+    # Five of the tool's files are compiled from a copy with one line changed that can't be replaced from outside.
+    # Inline, because the sandbox lets a rule read only its input. Xcode splits the patterns at spaces, so none may name a folder that has one.
+    # Each copy also gets a constant that ToolStandIns.swift needs: when the rule doesn't run, the editor doesn't compile.
+    buildRules:
+      - name: Change five files
+        filePattern: "*/NeuralClothStudio/TrainingQueue.swift */NeuralClothStudio/Workspace.swift */NeuralClothStudio/GarmentCheckSheet.swift */NeuralClothStudio/PlaybackControls.swift */NeuralClothStudio/ClothViewport.swift"
+        script: |
+          set -e
+          text="$(cat "$SCRIPT_INPUT_FILE")"
+          change() {
+            if [ "$(printf '%s\n' "$text" | grep -cF -- "$1")" != 1 ]; then
+              echo "error: $SCRIPT_INPUT_FILE should have this line once: $1. Neural Cloth Studio changed. Look at targets/cloth.yml."
+              exit 1
+            fi
+            text="$(printf '%s\n' "$text" | OLD="$1" NEW="$2" perl -pe 's/\Q$ENV{OLD}\E/$ENV{NEW}/')"
+            if ! printf '%s\n' "$text" | grep -qF -- "$2"; then
+              echo "error: $SCRIPT_INPUT_FILE was not changed. Look at targets/cloth.yml."
+              exit 1
+            fi
+          }
+          case "$SCRIPT_INPUT_FILE" in
+          */TrainingQueue.swift)
+            # Every training starts here. The app asks for the job cloth.train instead.
+            change 'appliesToDocument: Bool = false) {' 'appliesToDocument: Bool = false) { guard mayTrainHere() else { return }'
+            mark=trainingQueueIsChanged ;;
+          */Workspace.swift)
+            # This would write the project behind the app's back.
+            change 'Button("Save Project…") { OpenPanels.save(studio) }' 'Text("Save with Command-S")'
+            mark=workspaceIsChanged ;;
+          */GarmentCheckSheet.swift)
+            # One app has one text table, and there "Error" is a measured difference.
+            change 'String(localized: "Error")' 'String(localized: "Problem")'
+            mark=garmentCheckSheetIsChanged ;;
+          # Fewer frames while a GPU job runs. See PreviewPace.swift.
+          */PlaybackControls.swift)
+            change 'try await clock.sleep(until: deadline)' 'try await PreviewPace.pause(until: deadline)'
+            mark=playbackControlsAreChanged ;;
+          */ClothViewport.swift)
+            change 'try await Task.sleep(for: .milliseconds(16))' 'try await PreviewPace.pause(.milliseconds(16))'
+            mark=clothViewportIsChanged ;;
+          esac
+          printf '#sourceLocation(file: "%s", line: 1)\n%s\nlet %s = true\n' "$SCRIPT_INPUT_FILE" "$text" "$mark" > "$SCRIPT_OUTPUT_FILE_0"
+        outputFiles: ["$(DERIVED_FILE_DIR)/Cloth$(INPUT_FILE_NAME)"]
+        runOncePerArchitecture: false
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: ""
+  # Runs only as the host of ClothEditorTests, with no window and no Dock icon.
+  # It holds Haptic Composer's and Terrain Studio's editors too, because the app has all three.
+  ClothEditorTestHost:
+    type: application
+    platform: macOS
+    templates: [TerrainEditorApp]
+    sources:
+      - Tests/ClothEditorTests/Host
+      # Haptic Composer's shaders are the app's default library.
+      - path: ../Haptic Composer/App/Scene.metal
+    dependencies:
+      - target: ClothEditor
+      - package: NeuralClothStudio
+        product: NeuralClothKit
+      - target: HapticEditor
+      - target: Haptic/HapticComposerKit
+    postBuildScripts:
+      - name: Merge text
+        script: |
+          set -e
+          python3 "$SCRIPT_INPUT_FILE_5" "$SCRIPT_INPUT_FILE_1" "$DERIVED_FILE_DIR/Terrain.xcstrings" "$SCRIPT_INPUT_FILE_0"
+          python3 "$SCRIPT_INPUT_FILE_6" "$SCRIPT_INPUT_FILE_3" "$DERIVED_FILE_DIR/Cloth.xcstrings" "$SCRIPT_INPUT_FILE_0" "$DERIVED_FILE_DIR/Terrain.xcstrings" "$SCRIPT_INPUT_FILE_2"
+          python3 "$SCRIPT_INPUT_FILE_7" --compile "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH" --temp "$DERIVED_FILE_DIR" "$SCRIPT_INPUT_FILE_0" "$DERIVED_FILE_DIR/Terrain.xcstrings" "$SCRIPT_INPUT_FILE_2" "$DERIVED_FILE_DIR/Cloth.xcstrings" "$SCRIPT_INPUT_FILE_4"
+        inputFiles:
+          - $(SRCROOT)/../Haptic Composer/App/Localizable.xcstrings
+          - $(SRCROOT)/../Terrain Studio/App/Localizable.xcstrings
+          - $(SRCROOT)/Sources/GTEditors/TerrainEditor/Text.xcstrings
+          - $(SRCROOT)/../Neural Cloth Studio/Sources/NeuralClothStudio/Resources/Localizable.xcstrings
+          - $(SRCROOT)/Sources/GTEditors/ClothEditor/Text.xcstrings
+          - $(SRCROOT)/Sources/GTEditors/TerrainEditor/terrain_text.py
+          - $(SRCROOT)/Sources/GTEditors/ClothEditor/cloth_text.py
+          - $(SRCROOT)/script/merge_strings.py
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.strings
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.stringsdict
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ja.lproj/Localizable.strings
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ja.lproj/Localizable.stringsdict
+          - $(DERIVED_FILE_DIR)/Localizable.xcstrings
+          - $(DERIVED_FILE_DIR)/Terrain.xcstrings
+          - $(DERIVED_FILE_DIR)/Cloth.xcstrings
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.cloth-editor-host
+        INFOPLIST_FILE: Tests/ClothEditorTests/Host/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+        ENABLE_DEBUG_DYLIB: NO
+        # Tests reach the editors' internals through this app, so keep all of them. It also shows that nothing is defined twice.
+        OTHER_LDFLAGS: "$(inherited) -all_load"
+        DEAD_CODE_STRIPPING: NO
+  ClothEditorTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/ClothEditorTests
+        excludes: [Host]
+    dependencies:
+      - target: ClothEditorTestHost
+      - target: ClothEditor
+        link: false
+      - package: NeuralClothStudio
+        product: NeuralClothKit
+        link: false
+      # One test saves through the app's own project store.
+      - package: GTCore
+        product: GTCore
+      - target: TerrainEditor
+        link: false
+      - target: HapticEditor
+        link: false
+      - target: Terrain/TerrainStudioKit
+        link: false
+      - target: Terrain/TerrainStudioCompanionFormat
+        link: false
+      - target: Haptic/HapticComposerKit
+        link: false
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.cloth-editor-tests
+        # Otherwise the bundle asks for a second NSApplication, which crashes.
+        INFOPLIST_KEY_NSPrincipalClass: ""
+        OTHER_SWIFT_FLAGS: "$(inherited) -module-alias CompanionFormat=TerrainStudioCompanionFormat"
+    scheme:
+      testTargets: [ClothEditorTests]

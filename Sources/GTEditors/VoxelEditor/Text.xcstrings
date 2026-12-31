@@ -1,0 +1,668 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "A .svoproject file to copy, with its history, or a .svobake recipe beside its mesh": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "コピーする.svoprojectファイル（履歴を含む）、またはメッシュと同じ場所にある.svobakeレシピ"
+          }
+        }
+      }
+    },
+    "A finished bake from voxel.bake": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "voxel.bakeで完了したベイク"
+          }
+        }
+      }
+    },
+    "An .obj, .gltf, .glb or .svo file, or a .terrain or .voxelscan folder. The tool's sample if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": ".obj、.gltf、.glb、.svoファイル、または.terrain、.voxelscanフォルダ。省略時はツールのサンプル"
+          }
+        }
+      }
+    },
+    "An older stream; chunks that did not change keep their version. stream only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "以前のストリーム。変更のないチャンクはバージョンを保ちます（streamのみ）"
+          }
+        }
+      }
+    },
+    "Bake a project into a .svo octree. A project set to use Metal waits for approval": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "プロジェクトを.svo八分木にベイクする。Metalを使う設定のプロジェクトは承認を待ちます"
+          }
+        }
+      }
+    },
+    "Bytes per voxel": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ボクセルあたりのバイト数"
+          }
+        }
+      }
+    },
+    "Cap": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "上限"
+          }
+        }
+      }
+    },
+    "Cell meters": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "セルのサイズ（m）"
+          }
+        }
+      }
+    },
+    "Cell size in centimeters": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "セルのサイズ（cm）"
+          }
+        }
+      }
+    },
+    "Cells": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "セル"
+          }
+        }
+      }
+    },
+    "Change one setting of a voxel project, or add or remove a solid edit": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ボクセルプロジェクトの設定を1つ変更する、またはソリッド編集を追加・削除する"
+          }
+        }
+      }
+    },
+    "Check that a voxel project opens, keeps a sound history and can be voxelized, or that a bake is whole. It does not bake": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ボクセルプロジェクトが開けること、履歴が正常なこと、ボクセル化できること、またはベイクが完全なことを確認する。ベイクは行いません"
+          }
+        }
+      }
+    },
+    "Chunks at generation": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この世代のチャンク数"
+          }
+        }
+      }
+    },
+    "Depth": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "深さ"
+          }
+        }
+      }
+    },
+    "Digs": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "掘削"
+          }
+        }
+      }
+    },
+    "Edits": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "編集"
+          }
+        }
+      }
+    },
+    "Emptied at generation": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この世代で空になった数"
+          }
+        }
+      }
+    },
+    "Empty entries": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "空の項目数"
+          }
+        }
+      }
+    },
+    "Factor": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "倍率"
+          }
+        }
+      }
+    },
+    "Fill the inside of a closed mesh": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "閉じたメッシュの内部を満たす"
+          }
+        }
+      }
+    },
+    "Generation": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "世代"
+          }
+        }
+      }
+    },
+    "Interior materials": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "内部の素材数"
+          }
+        }
+      }
+    },
+    "Join boxes that touch; farfield only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "接するボックスを結合（farfieldのみ）"
+          }
+        }
+      }
+    },
+    "Level (octree)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "レベル"
+          }
+        }
+      }
+    },
+    "Make a small picture of a voxel project or a finished bake": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ボクセルプロジェクトまたは完了したベイクの小さな画像を作る"
+          }
+        }
+      }
+    },
+    "Make a voxel project from a mesh or a terrain folder, or copy in an existing .svoproject file": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "メッシュまたは地形フォルダからボクセルプロジェクトを作る、または既存の.svoprojectファイルをコピーする"
+          }
+        }
+      }
+    },
+    "Measure (ruler)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measure"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "計測"
+          }
+        }
+      }
+    },
+    "Merge": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "結合"
+          }
+        }
+      }
+    },
+    "Mesh": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "メッシュ"
+          }
+        }
+      }
+    },
+    "Metal": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Metal"
+          }
+        }
+      }
+    },
+    "Most boxes in each 16 m tile; occluders only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "16 mタイルごとの最大ボックス数（occludersのみ）"
+          }
+        }
+      }
+    },
+    "Name of the new bake; the project's name if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新しいベイクの名前。省略するとプロジェクト名"
+          }
+        }
+      }
+    },
+    "Nodes per level": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "レベルごとのノード数"
+          }
+        }
+      }
+    },
+    "Occupancy": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "占有ビット"
+          }
+        }
+      }
+    },
+    "Octree level of the boxes; farfield only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ボックスの八分木レベル（farfieldのみ）"
+          }
+        }
+      }
+    },
+    "Origin meters": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "原点（m）"
+          }
+        }
+      }
+    },
+    "Partitioned": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "分割ベイク"
+          }
+        }
+      }
+    },
+    "Pose": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ポーズ"
+          }
+        }
+      }
+    },
+    "Preview cancelled": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "プレビューをキャンセルしました"
+          }
+        }
+      }
+    },
+    "Previous": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "以前のベイク"
+          }
+        }
+      }
+    },
+    "Read the caves of a .terrain folder as a solid volume": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": ".terrainフォルダの洞窟を中身の詰まったボリュームとして読み込む"
+          }
+        }
+      }
+    },
+    "Shell parity": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "偶奇ルールで内部を満たす"
+          }
+        }
+      }
+    },
+    "Show the source, settings, edits and history of a voxel project, or the grid of a bake": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ボクセルプロジェクトの元データ、設定、編集、履歴、またはベイクのグリッドを表示する"
+          }
+        }
+      }
+    },
+    "Solid": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ソリッド"
+          }
+        }
+      }
+    },
+    "Source (terrain)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "元の地形"
+          }
+        }
+      }
+    },
+    "Source bytes": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "元ファイルのサイズ"
+          }
+        }
+      }
+    },
+    "Source file": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "元ファイル"
+          }
+        }
+      }
+    },
+    "Store one bit for each sample instead of a distance; density only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "距離の代わりにサンプルごとに1ビットを保存（densityのみ）"
+          }
+        }
+      }
+    },
+    "Such as cell, scale, solid, metal, pose, edit.add or edit.remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "cell、scale、solid、metal、pose、edit.add、edit.removeなど"
+          }
+        }
+      }
+    },
+    "The new value; an edit is written as cut,0,1,0,0.5": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新しい値。編集はcut,0,1,0,0.5のように書きます"
+          }
+        }
+      }
+    },
+    "The voxel project": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ボクセルプロジェクト"
+          }
+        }
+      }
+    },
+    "The voxel project or a finished bake": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ボクセルプロジェクトまたは完了したベイク"
+          }
+        }
+      }
+    },
+    "Voxels along each sample, a power of two; density only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "サンプル一辺のボクセル数（2の累乗、densityのみ）"
+          }
+        }
+      }
+    },
+    "Water (map)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "水"
+          }
+        }
+      }
+    },
+    "What the colors show; a bake only has shaded": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "色が表すもの（ベイクはshadedのみ）"
+          }
+        }
+      }
+    },
+    "Write a finished bake for a game: the octree, or occluders, density or far-field boxes made from it": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "完了したベイクをゲーム用に書き出す：八分木、またはそこから作る遮蔽物、密度、遠景ボックス"
+          }
+        }
+      }
+    },
+    "svo is one snapshot; stream has a version for each chunk and says whether it is solid": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "svoは1つのスナップショット。streamはチャンクごとのバージョンと、ソリッドかどうかの情報を持ちます"
+          }
+        }
+      }
+    },
+    "svo is the bake itself; flat turns a stream into one snapshot; occluders and density need a solid stream": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "svoはベイクそのもの。flatはストリームを1つのスナップショットに変換。occludersとdensityにはソリッドのストリームが必要です"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

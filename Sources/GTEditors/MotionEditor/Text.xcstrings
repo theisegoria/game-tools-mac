@@ -1,0 +1,491 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "A .bvh, .glb or .gltf file, or a folder of them; the tool's generated motion if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": ".bvh、.glb、.gltfファイル、またはそのフォルダ。省略するとツールが生成するモーション"
+          }
+        }
+      }
+    },
+    "A .nmotionproject file to copy, with its history": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "コピーする.nmotionprojectファイル（履歴を含む）"
+          }
+        }
+      }
+    },
+    "A rig .json, .glb or .gltf file to move the motion onto": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "モーションの適用先となるリグの.json、.glb、.gltfファイル"
+          }
+        }
+      }
+    },
+    "A training run was requested. Its result appears in the project's files when it is finished.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "学習を依頼しました。完了すると、結果がプロジェクトのファイルに表示されます。"
+          }
+        }
+      }
+    },
+    "Also look for jumps, sliding feet and other faults in each clip": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "各クリップの急な動き、足の滑り、その他の問題も調べる"
+          }
+        }
+      }
+    },
+    "Bvh root": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "BVHのルート"
+          }
+        }
+      }
+    },
+    "Bvh scale": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "BVHの倍率"
+          }
+        }
+      }
+    },
+    "Change one control, switch or clip range of a motion project": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "モーションプロジェクトの設定、スイッチ、またはクリップ範囲を1つ変更"
+          }
+        }
+      }
+    },
+    "Check that a motion project opens, keeps a sound history and gives a working controller": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "モーションプロジェクトが開けること、履歴が正しいこと、コントローラが動作することを確認"
+          }
+        }
+      }
+    },
+    "Cleanup": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "クリーンアップ"
+          }
+        }
+      }
+    },
+    "Commercial use": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "商用利用"
+          }
+        }
+      }
+    },
+    "Conditioned": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "条件付き"
+          }
+        }
+      }
+    },
+    "Contacts (feet)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contacts"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "接地"
+          }
+        }
+      }
+    },
+    "Fit (view)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fit"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "全身表示"
+          }
+        }
+      }
+    },
+    "Folder inside Exports": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Exports内のフォルダ"
+          }
+        }
+      }
+    },
+    "Generated": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "自動生成"
+          }
+        }
+      }
+    },
+    "How to read a BVH root with an offset and a position; channel if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "オフセットと位置の両方を持つBVHルートの読み方。省略するとchannel"
+          }
+        }
+      }
+    },
+    "Learned motion comes from a training run. Use motion.train, then export the run.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "学習済みのモーションは学習結果から得られます。motion.trainを実行してから、その結果を書き出してください。"
+          }
+        }
+      }
+    },
+    "Longest side in pixels": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "長辺のピクセル数"
+          }
+        }
+      }
+    },
+    "Make a motion project from animation clips, or copy in an existing .nmotionproject file": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "アニメーションクリップからモーションプロジェクトを作成、または既存の.nmotionprojectファイルをコピー"
+          }
+        }
+      }
+    },
+    "Make a small picture of one frame of a motion project": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "モーションプロジェクトの1フレームの小さな画像を作成"
+          }
+        }
+      }
+    },
+    "Meters for one unit in a BVH file; 0.01 if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "BVHファイルの1単位のメートル数。省略すると0.01"
+          }
+        }
+      }
+    },
+    "Name of the file or folder; the asset's name if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ファイルまたはフォルダの名前。省略するとアセット名"
+          }
+        }
+      }
+    },
+    "Name of the new asset": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新しいアセットの名前"
+          }
+        }
+      }
+    },
+    "Name of the new run; the project's name if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新しい学習結果の名前。省略するとプロジェクトの名前"
+          }
+        }
+      }
+    },
+    "Rig": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "リグ"
+          }
+        }
+      }
+    },
+    "Show the clips, controls, tags and history of a motion project, or the results of a training run": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "モーションプロジェクトのクリップ、設定、タグ、履歴、または学習結果を表示"
+          }
+        }
+      }
+    },
+    "Such as speed, footPosition, cleanFeet, up, tag or clip.1.trim": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "例: speed、footPosition、cleanFeet、up、tag、clip.1.trim"
+          }
+        }
+      }
+    },
+    "Switches": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "スイッチ"
+          }
+        }
+      }
+    },
+    "The mannequin and its shading are adapted from Neural Biped Studio, Copyright 2026 Benjamin Haire, Apache License 2.0. Its joint positions come from Human Base Meshes 1.4.1 by Blender Studio and the Blender community (blender.org), released under CC0.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "マネキンとそのシェーディングはNeural Biped Studio（Copyright 2026 Benjamin Haire、Apache License 2.0）を基にしています。関節の位置は、Blender StudioとBlenderコミュニティ（blender.org）がCC0で公開しているHuman Base Meshes 1.4.1によるものです。"
+          }
+        }
+      }
+    },
+    "License of the clips, such as CC0-1.0": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "クリップのライセンス（CC0-1.0など）"
+          }
+        }
+      }
+    },
+    "Whether the clips may be used commercially": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "クリップを商用利用できるかどうか"
+          }
+        }
+      }
+    },
+    "The motion project": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "モーションプロジェクト"
+          }
+        }
+      }
+    },
+    "The motion project or run": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "モーションプロジェクトまたは学習結果"
+          }
+        }
+      }
+    },
+    "The new value": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新しい値"
+          }
+        }
+      }
+    },
+    "The timing study trains controllers. Open it in Neural Motion Studio.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "タイミングの比較ではコントローラを学習します。Neural Motion Studioで開いてください。"
+          }
+        }
+      }
+    },
+    "This editor does not train. Use motion.train.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このエディタでは学習しません。motion.trainを使用してください。"
+          }
+        }
+      }
+    },
+    "Train small networks that replace the motion database, on the CPU. It can be stopped but not resumed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "モーションデータベースの代わりになる小さなネットワークをCPUで学習。停止できますが、再開はできません"
+          }
+        }
+      }
+    },
+    "Use the conditioned fit; the project's own setting if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "条件付きフィットを使用。省略するとプロジェクトの設定"
+          }
+        }
+      }
+    },
+    "Where in the motion, from 0 to 1": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "モーション内の位置（0〜1）"
+          }
+        }
+      }
+    },
+    "Write files a game or Blender can load from a motion project or a training run": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "モーションプロジェクトまたは学習結果から、ゲームやBlenderで読み込めるファイルを書き出す"
+          }
+        }
+      }
+    },
+    "clip is the source motion; match is what the controller picks": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "clipは元のモーション、matchはコントローラが選ぶモーション"
+          }
+        }
+      }
+    },
+    "nmotion is the controller; glb and bvh are animation clips; networks and metrics need a run": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "nmotionはコントローラ、glbとbvhはアニメーションクリップ。networksとmetricsには学習結果が必要です"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

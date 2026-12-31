@@ -1,0 +1,391 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "A .glb or .gltf scene with a skinned body, a garment and at least one animation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "スキニングされたボディ、衣服、1つ以上のアニメーションを含む.glbまたは.gltfシーン"
+          }
+        }
+      }
+    },
+    "A .nclothmodel that was trained for this garment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この衣服用に学習した.nclothmodel"
+          }
+        }
+      }
+    },
+    "A .nclothproject folder to copy, with its trained model" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "コピーする.nclothprojectフォルダ（学習済みモデルを含む）"
+          }
+        }
+      }
+    },
+    "Add the Metal runtime to the source code; false if left out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ソースコードにMetalランタイムを追加（省略時はfalse）"
+          }
+        }
+      }
+    },
+    "Also compare the trained cloth with plain skinning over every frame, which can take minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学習済みの布と通常のスキニングを全フレームで比較（数分かかることがあります）"
+          }
+        }
+      }
+    },
+    "Change one setting of a cloth project. A trained model that no longer fits is set aside, and undo brings it back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "布プロジェクトの設定を1つ変更します。合わなくなった学習済みモデルは別名で残し、取り消すと元に戻ります"
+          }
+        }
+      }
+    },
+    "Check that a cloth project can be trained. Everything runs on the CPU and nothing is trained" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "布プロジェクトが学習できるか確認します。すべてCPUで実行し、学習は行いません"
+          }
+        }
+      }
+    },
+    "Cloth" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "クロス"
+          }
+        }
+      }
+    },
+    "Frames per second" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "フレーム/秒"
+          }
+        }
+      }
+    },
+    "Frames per second for the scene's animations; 30 if left out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "シーンのアニメーションのフレーム/秒（省略時は30）"
+          }
+        }
+      }
+    },
+    "Longest time it may run, in minutes. It can be resumed after that" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "最長の実行時間（分）。時間切れの後は再開できます"
+          }
+        }
+      }
+    },
+    "Make a cloth project: the tool's demo sleeve, a glTF scene with a body and a garment, or a copy of a .nclothproject" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "布プロジェクトを作成します。ツールのデモ用の袖、ボディと衣服を含むglTFシーン、または.nclothprojectのコピーから作れます"
+          }
+        }
+      }
+    },
+    "Make a small picture of the body and the cloth at one frame. Nothing is trained" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1フレームのボディと布の小さな画像を作ります。学習は行いません"
+          }
+        }
+      }
+    },
+    "Minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "分"
+          }
+        }
+      }
+    },
+    "Model" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "モデル"
+          }
+        }
+      }
+    },
+    "Name of the motion for a pc2; the first one if left out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "pc2に使うモーションの名前（省略時は最初のモーション）"
+          }
+        }
+      }
+    },
+    "Name of the motion; the first one if left out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "モーションの名前（省略時は最初のモーション）"
+          }
+        }
+      }
+    },
+    "Name of the new, trained cloth" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学習後の新しい布の名前"
+          }
+        }
+      }
+    },
+    "Names of the animations to use; all of them if left out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "使用するアニメーションの名前（省略時はすべて）"
+          }
+        }
+      }
+    },
+    "Number of a stopped cloth.train job to go on from" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "続きから再開する、停止したcloth.trainジョブの番号"
+          }
+        }
+      }
+    },
+    "Push out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "押し出し"
+          }
+        }
+      }
+    },
+    "Push the cloth of a pc2 out of the body; false if left out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "pc2の布をボディの外へ押し出す（省略時はfalse）"
+          }
+        }
+      }
+    },
+    "Put the body into a glb, usda or usdz as well; true if left out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "glb、usda、usdzにボディも含める（省略時はtrue）"
+          }
+        }
+      }
+    },
+    "Show the meshes, motions, settings and trained model of a cloth project" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "布プロジェクトのメッシュ、モーション、設定、学習済みモデルを表示します"
+          }
+        }
+      }
+    },
+    "Such as stretchStiffness, arealDensity, staticSteps, basisSize or validationSequences" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "stretchStiffness、arealDensity、staticSteps、basisSize、validationSequencesなど"
+          }
+        }
+      }
+    },
+    "The body's mesh in the scene; the tool's suggestion if left out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "シーン内のボディのメッシュ（省略時はツールの候補）"
+          }
+        }
+      }
+    },
+    "The cloth project" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "布プロジェクト"
+          }
+        }
+      }
+    },
+    "The cloth project to train" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学習する布プロジェクト"
+          }
+        }
+      }
+    },
+    "The garment's mesh in the scene; the tool's suggestion if left out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "シーン内の衣服のメッシュ（省略時はツールの候補）"
+          }
+        }
+      }
+    },
+    "The new value; none clears an optional one" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "新しい値（noneで省略可能な値を消去）"
+          }
+        }
+      }
+    },
+    "The trained cloth, or plain skinning; trained when there is a model" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "学習済みの布、または通常のスキニング（モデルがあれば学習済みの布）"
+          }
+        }
+      }
+    },
+    "Train the cloth on the GPU. A job that was stopped, ran out of time or crashed can be resumed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "布をGPUで学習します。停止、時間切れ、クラッシュで終わったジョブは再開できます"
+          }
+        }
+      }
+    },
+    "What to write. Only nclothmodel and runtime need a trained model" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "書き出す形式。学習済みモデルが必要なのはnclothmodelとruntimeだけです"
+          }
+        }
+      }
+    },
+    "Which frame, counted from 0; a quarter into the motion if left out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "フレーム番号（0から数える。省略時はモーションの4分の1の位置）"
+          }
+        }
+      }
+    },
+    "Write files a game can load: the trained model, an animated scene, a point cache or the runtime's source code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ゲームで読み込めるファイルを書き出します。学習済みモデル、アニメーション付きシーン、ポイントキャッシュ、ランタイムのソースコードから選べます"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

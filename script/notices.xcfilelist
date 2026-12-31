@@ -1,0 +1,19 @@
+# Notices of the linked tools, shown on the Licenses page by notices.py. AppTests fails when one is left out.
+$(SRCROOT)/../Material Lab/NOTICE
+$(SRCROOT)/../Material Lab/THIRD_PARTY_NOTICES.md
+$(SRCROOT)/../Neural Texture Studio/NOTICE
+$(SRCROOT)/../Haptic Composer/NOTICE
+$(SRCROOT)/../Haptic Composer/THIRD_PARTY_NOTICES.md
+$(SRCROOT)/../Terrain Studio/NOTICE
+$(SRCROOT)/../Terrain Studio/THIRD_PARTY_NOTICES.md
+$(SRCROOT)/../Voxel Octree Baker/NOTICE
+$(SRCROOT)/../Voxel Octree Baker/THIRD_PARTY_NOTICES.md
+$(SRCROOT)/../Neural Light Studio/NOTICE
+$(SRCROOT)/../Neural Light Studio/THIRD_PARTY_NOTICES.md
+$(SRCROOT)/../Neural Skin Studio/NOTICE
+$(SRCROOT)/../Neural Skin Studio/THIRD_PARTY_NOTICES.md
+$(SRCROOT)/../Neural Motion Studio/NOTICE
+$(SRCROOT)/../Neural Motion Studio/THIRD_PARTY_NOTICES.md
+$(SRCROOT)/../Face Animation Studio/NOTICE
+$(SRCROOT)/../Face Animation Studio/THIRD_PARTY_NOTICES.md
+$(SRCROOT)/../Neural Cloth Studio/NOTICE

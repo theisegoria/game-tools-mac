@@ -1,0 +1,150 @@
+{
+  "assets" : [
+    {
+      "id" : "07498739-f14b-496a-88a6-c71e3d1cbb4a",
+      "kind" : "terrain",
+      "name" : "Island",
+      "origin" : {
+        "command" : "terrain.create",
+        "settings" : {
+          "landform" : "islands",
+          "size" : "257"
+        },
+        "sources" : [
+
+        ]
+      },
+      "path" : "Assets/Island.terrainproject",
+      "sha256" : "92c46a0c8f17733f3b43226758177d373fd8787b564f5f13599bde41dc332cf4",
+      "tool" : "terrain"
+    },
+    {
+      "id" : "1161197f-bd63-4d97-b687-e54e7517ce5c",
+      "kind" : "motion",
+      "name" : "Walk",
+      "origin" : {
+        "command" : "motion.create",
+        "settings" : {
+
+        },
+        "sources" : [
+
+        ]
+      },
+      "path" : "Assets/Walk.nmotionproject",
+      "sha256" : "55be445cf2912f3bcdd22c8c5c763a55f7ed8d58cc08a23a76f5151ad5fe8cf9",
+      "tool" : "motion"
+    },
+    {
+      "id" : "16d6ca3b-102a-4adc-aa21-d7f28974e466",
+      "kind" : "light",
+      "name" : "Room",
+      "origin" : {
+        "command" : "light.create",
+        "settings" : {
+
+        },
+        "sources" : [
+
+        ]
+      },
+      "path" : "Assets/Room.nlightproject",
+      "sha256" : "15c48de7b65adec4aedb777b70ab581c285a2866c43d61a909fb88f80e8e2f43",
+      "tool" : "light"
+    },
+    {
+      "id" : "1ca4d9f7-cf1f-40c6-96d7-76ee0687e451",
+      "kind" : "material",
+      "name" : "Brick wall",
+      "origin" : {
+        "command" : "material.import",
+        "settings" : {
+          "picture" : "bricks.png",
+          "pictureSHA256" : "e0846b28923033b50680974363db874f79e15c6b1c00ef1d26b00b00df853de1",
+          "preset" : "red-brick",
+          "size" : 512
+        },
+        "sources" : [
+
+        ]
+      },
+      "path" : "Assets/Brick wall.pbrmaterial",
+      "sha256" : "8aaf00e7578a7f450a91dc2023baea49bad48ed7e54e7db2c0fdd959e17ab38b",
+      "tool" : "material"
+    },
+    {
+      "id" : "2c578896-075b-4ad2-a851-8d027c55cbe0",
+      "kind" : "haptic",
+      "name" : "Footsteps",
+      "origin" : {
+        "command" : "haptic.create",
+        "settings" : {
+
+        },
+        "sources" : [
+
+        ]
+      },
+      "path" : "Assets/Footsteps.hapticrules",
+      "sha256" : "3cdd92d37fb65ac68d3517573bbcbc368fb56e665b1df45c2e82d352f2f51176",
+      "tool" : "haptic"
+    },
+    {
+      "id" : "5b42686b-b005-4fc6-8fbc-029205c0ba38",
+      "kind" : "voxel",
+      "name" : "Blocks",
+      "origin" : {
+        "command" : "voxel.create",
+        "settings" : {
+          "mesh" : "Nested.obj"
+        },
+        "sources" : [
+
+        ]
+      },
+      "path" : "Assets/Blocks.svoproject",
+      "sha256" : "362891d3e21c19ea68ac82e2cff62fba98408f162ab378bf440f081f4d50d745",
+      "tool" : "voxel"
+    },
+    {
+      "id" : "65df78b3-1edb-4340-b7ac-d225c9acc6f7",
+      "kind" : "skin",
+      "name" : "Elbow",
+      "origin" : {
+        "command" : "skin.create",
+        "settings" : {
+
+        },
+        "sources" : [
+
+        ]
+      },
+      "path" : "Assets/Elbow.nskinproject",
+      "sha256" : "a6be9a34ccf79861a42bbec29882ef107674f294d5a4061721f3430f5be71bc0",
+      "tool" : "skin"
+    },
+    {
+      "id" : "b228079b-efb0-4f15-b20a-815eb86c2db1",
+      "kind" : "face",
+      "name" : "Hello",
+      "origin" : {
+        "command" : "face.create",
+        "settings" : {
+          "kana" : "こんにちは"
+        },
+        "sources" : [
+
+        ]
+      },
+      "path" : "Assets/Hello.faceproject",
+      "sha256" : "85300f5b74d45ed4073173febb4881ce97e404f6b02b7d906791d50af6a657e5",
+      "tool" : "face"
+    }
+  ],
+  "format" : "gametools.project",
+  "id" : "29086978-a4a9-4b97-9013-7efc2fcbc927",
+  "schemaVersion" : 1,
+  "settings" : {
+
+  }
+}

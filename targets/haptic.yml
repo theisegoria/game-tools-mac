@@ -1,0 +1,122 @@
+# An app that shows the Haptic Composer editor uses `templates: [HapticEditorApp]`.
+# The editor looks for its Metal shaders and its text in the main app bundle, so the app must compile both.
+# The app's Info.plist also needs the .hapticrules and .hapticreview types; see HapticEditorTestHost.
+targetTemplates:
+  HapticEditorApp:
+    sources:
+      - path: ../Haptic Composer/App/Scene.metal
+      - path: ../Haptic Composer/App/Localizable.xcstrings
+    dependencies:
+      - target: HapticEditor
+      - target: Haptic/HapticComposerKit
+targets:
+  HapticModule:
+    type: library.static
+    platform: macOS
+    sources: [Sources/GTModules/HapticModule]
+    dependencies:
+      - package: GTCore
+        product: GTCore
+      - target: Haptic/HapticComposerKit
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        # Nothing here is used from Objective-C, and the script sandbox forbids copying the header.
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: ""
+  HapticModuleTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests/HapticModuleTests, Tests/ModuleTestSupport]
+    dependencies:
+      - target: HapticModule
+      - package: GTCore
+        product: GTCore
+      - target: Haptic/HapticComposerKit
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.haptic-tests
+    scheme:
+      testTargets: [HapticModuleTests]
+  HapticEditor:
+    type: library.static
+    platform: macOS
+    sources:
+      - path: ../Haptic Composer/App
+        includes: ["*.swift"]
+        excludes: ["StudioApp.swift", "GameLinkButton.swift", "TriggerTrialSheet.swift"]
+      - path: Sources/GTEditors/HapticEditor
+      # What all hosted editors share, and what the seven with one kind of document share.
+      - path: Sources/GTEditors/Shared
+      - path: Sources/GTEditors/SharedStudio
+    dependencies:
+      - target: Haptic/HapticComposerKit
+    # Copies of the tool's files with a line changed that can't be replaced from outside. The tool's files are only read.
+    # Inline, because the sandbox lets a rule read only its input. No folder with spaces in a pattern: Xcode splits it there.
+    # Each copy also gets a constant that GameExports.swift needs: when the rule doesn't run, the editor doesn't compile.
+    buildRules:
+      - name: Change what our app does itself
+        filePattern: "*/App/Editor.swift"
+        script: |
+          set -e
+          text="$(cat "$SCRIPT_INPUT_FILE")"
+          change() {
+            if [ "$(printf '%s\n' "$text" | grep -cF -- "$1")" != 1 ]; then
+              echo "error: $SCRIPT_INPUT_FILE should have this line once: $1. Haptic Composer changed. Look at targets/haptic.yml."
+              exit 1
+            fi
+            text="$(printf '%s\n' "$text" | OLD="$1" NEW="$2" perl -pe 's/\Q$ENV{OLD}\E/$ENV{NEW}/')"
+          }
+          case "$SCRIPT_INPUT_FILE" in
+          */Editor.swift)
+            # The sheet writes a library into any folder. Our form for haptic.export has the same choices.
+            change 'playing = false; batch = true' 'playing = false; if !exportForGame([:]) { batch = true }'
+            # Fewer frames while a GPU job runs. See PreviewPace.swift.
+            change 'try await Task.sleep(for: .milliseconds(16))' 'try await PreviewPace.pause(.milliseconds(16))'
+            mark=hapticEditorIsChanged ;;
+          esac
+          printf '#sourceLocation(file: "%s", line: 1)\n%s\nlet %s = true\n' "$SCRIPT_INPUT_FILE" "$text" "$mark" > "$SCRIPT_OUTPUT_FILE_0"
+        outputFiles: ["$(DERIVED_FILE_DIR)/Haptic$(INPUT_FILE_NAME)"]
+        runOncePerArchitecture: false
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        # Nothing here is used from Objective-C, and the script sandbox forbids copying the header.
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: ""
+        OTHER_SWIFT_FLAGS: "$(inherited) -module-alias StudioKit=HapticComposerKit"
+  # Runs only as the host of HapticEditorTests. It has no window and no Dock icon.
+  HapticEditorTestHost:
+    type: application
+    platform: macOS
+    templates: [HapticEditorApp]
+    sources: [Tests/HapticEditorTests/Host]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.haptic-editor-host
+        INFOPLIST_FILE: Tests/HapticEditorTests/Host/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+        ENABLE_DEBUG_DYLIB: NO
+        # Tests reach the editor's internals through this app, so keep all of them.
+        OTHER_LDFLAGS: "$(inherited) -all_load"
+        DEAD_CODE_STRIPPING: NO
+  HapticEditorTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/HapticEditorTests
+        excludes: [Host]
+    dependencies:
+      - target: HapticEditorTestHost
+      - target: HapticEditor
+        link: false
+      - target: Haptic/HapticComposerKit
+        link: false
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.haptic-editor-tests
+        # Otherwise the bundle asks for a second NSApplication, which crashes.
+        INFOPLIST_KEY_NSPrincipalClass: ""
+    scheme:
+      testTargets: [HapticEditorTests]

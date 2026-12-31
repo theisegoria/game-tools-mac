@@ -1,0 +1,96 @@
+{
+  "format": "gametools.lock",
+  "schemaVersion": 1,
+  "tools": [
+    {
+      "id": "material",
+      "folder": "Material Lab",
+      "repository": "material-lab-mac",
+      "commit": "98a498bc21509d92befdbc25df6f9f70de0948a2",
+      "version": "engine",
+      "license": "Apache-2.0",
+      "linked": true
+    },
+    {
+      "id": "texture",
+      "folder": "Neural Texture Studio",
+      "repository": "neural-texture-studio",
+      "commit": "28626708b64564bef3c5d945ba172bb52c01e365",
+      "version": "1.2.0",
+      "license": "Apache-2.0",
+      "linked": true
+    },
+    {
+      "id": "haptic",
+      "folder": "Haptic Composer",
+      "repository": "haptic-composer",
+      "commit": "e6d7e4e01c3ffd3ae0fdb1063a3f0d690a10f235",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "linked": true
+    },
+    {
+      "id": "terrain",
+      "folder": "Terrain Studio",
+      "repository": "terrain-studio",
+      "commit": "b9488e402393787998a98a084f80688eff339313",
+      "version": "0.2.0",
+      "license": "Apache-2.0",
+      "linked": true
+    },
+    {
+      "id": "voxel",
+      "folder": "Voxel Octree Baker",
+      "repository": "voxel-octree-baker",
+      "commit": "179edc54175c4b37f28cd8fabfcc18b8ebdadb92",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "linked": true
+    },
+    {
+      "id": "light",
+      "folder": "Neural Light Studio",
+      "repository": "neural-light-studio",
+      "commit": "0a1d00e5bcc0c258a9c930034241d073df85c60b",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "linked": true
+    },
+    {
+      "id": "skin",
+      "folder": "Neural Skin Studio",
+      "repository": "neural-skin-studio",
+      "commit": "fef37152af0829810158af2d4f2667ae4f9e543d",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "linked": true
+    },
+    {
+      "id": "motion",
+      "folder": "Neural Motion Studio",
+      "repository": "neural-motion-studio",
+      "commit": "5530a1cb515f1ceb2f48971d368cf19dc7ca9a04",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "linked": true
+    },
+    {
+      "id": "face",
+      "folder": "Face Animation Studio",
+      "repository": "face-animation-studio",
+      "commit": "53121369434e02747696c0997fd7e3e5fae27543",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "linked": true
+    },
+    {
+      "id": "cloth",
+      "folder": "Neural Cloth Studio",
+      "repository": "neural-cloth-studio",
+      "commit": "9ca90f3db2f97bd6385aa409fe23113b243d69dd",
+      "version": "2.1.0",
+      "license": "Apache-2.0",
+      "linked": true
+    }
+  ]
+}

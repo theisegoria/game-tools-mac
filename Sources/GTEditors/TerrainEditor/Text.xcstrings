@@ -1,0 +1,397 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "A .terrainproject file to copy, with its history": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "コピーする.terrainprojectファイル（履歴を含む）"
+          }
+        }
+      }
+    },
+    "A square height map to start from. A .pgm or .r16 is resampled to size, a .u16 keeps its own": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "元にする正方形のハイトマップ。.pgmと.r16は指定の大きさに再サンプリングされ、.u16は元の大きさのままです"
+          }
+        }
+      }
+    },
+    "Also write the mesh as scene.glb; terrain only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "メッシュをscene.glbとしても書き出す（terrainのみ）"
+          }
+        }
+      }
+    },
+    "Another seed gives another landscape": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "シード値を変えると別の地形になります"
+          }
+        }
+      }
+    },
+    "Build it at its full size, which takes longer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "実寸で生成する（時間がかかります）"
+          }
+        }
+      }
+    },
+    "Caves": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "洞窟"
+          }
+        }
+      }
+    },
+    "Change one control, stroke or plant layer of a landscape": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "地形のコントロール、ストローク、植物レイヤーのいずれか1つを変更する"
+          }
+        }
+      }
+    },
+    "Check that a landscape opens, keeps a sound history and can be built": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "地形が開けるか、履歴が正しいか、生成できるかを確認する"
+          }
+        }
+      }
+    },
+    "Deepest water one can cross, in millimeters; traversal only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "渡れる最大の水深（mm、traversalのみ）"
+          }
+        }
+      }
+    },
+    "Glb": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "GLB"
+          }
+        }
+      }
+    },
+    "Heights": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "高さ"
+          }
+        }
+      }
+    },
+    "Heights from": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "高さの元ファイル"
+          }
+        }
+      }
+    },
+    "Last loss": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "最後の損失"
+          }
+        }
+      }
+    },
+    "Make a landscape, or copy in an existing .terrainproject file": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "地形を作る、または既存の.terrainprojectファイルをコピーする"
+          }
+        }
+      }
+    },
+    "Make a small picture of a landscape from above": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "地形を上から見た小さな画像を作る"
+          }
+        }
+      }
+    },
+    "Name of the new model": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新しいモデルの名前"
+          }
+        }
+      }
+    },
+    "Network": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ネットワーク"
+          }
+        }
+      }
+    },
+    "Parameters": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "パラメータ数"
+          }
+        }
+      }
+    },
+    "Samples along each side, 1 m apart; 257 if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "一辺のサンプル数（1 m間隔、省略時は257）"
+          }
+        }
+      }
+    },
+    "Scatter": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "植物と岩"
+          }
+        }
+      }
+    },
+    "Show the controls, strokes, plants, caves and history of a landscape": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "地形のコントロール、ストローク、植物、洞窟、履歴を表示する"
+          }
+        }
+      }
+    },
+    "Steepest slope one can walk, in percent; traversal only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "歩ける最大の勾配（％、traversalのみ）"
+          }
+        }
+      }
+    },
+    "Such as rain, size, landform, stroke.1.strength or scatter.ground-cover.density": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "rain、size、landform、stroke.1.strength、scatter.ground-cover.densityなど"
+          }
+        }
+      }
+    },
+    "Terrain": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "地形"
+          }
+        }
+      }
+    },
+    "The landscape": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "地形"
+          }
+        }
+      }
+    },
+    "The new value": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新しい値"
+          }
+        }
+      }
+    },
+    "The shape of the ground; valley if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "地面の形（省略時はvalley）"
+          }
+        }
+      }
+    },
+    "Train a network that estimates erosion. It can be stopped but not resumed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "侵食を推定するネットワークを学習する。停止はできますが、再開はできません"
+          }
+        }
+      }
+    },
+    "Training steps for unet; 64 if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "unetの学習ステップ数（省略時は64）"
+          }
+        }
+      }
+    },
+    "U-Net preview": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U-Net (separate app)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "U-Net（別アプリのみ）"
+          }
+        }
+      }
+    },
+    "Vertices along each side of the mesh; terrain only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "メッシュの一辺の頂点数（terrainのみ）"
+          }
+        }
+      }
+    },
+    "What the colors show": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "色が表すもの"
+          }
+        }
+      }
+    },
+    "Write files a game can load: a terrain folder, height and weight maps, or traversal maps": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ゲームで読み込めるファイルを書き出す：地形フォルダ、ハイトマップとウェイトマップ、または通行マップ"
+          }
+        }
+      }
+    },
+    "terrain has everything, with a glTF mesh": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "terrainはglTFメッシュを含むすべてを書き出します"
+          }
+        }
+      }
+    },
+    "unet trains on the GPU; small is fitted on the CPU and always gives the same model": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "unetはGPUで学習し、smallはCPUで計算して毎回同じモデルになります"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

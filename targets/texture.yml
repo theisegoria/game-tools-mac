@@ -1,0 +1,31 @@
+targets:
+  TextureModule:
+    type: library.static
+    platform: macOS
+    sources: [Sources/GTModules/TextureModule]
+    dependencies:
+      - package: GTCore
+        product: GTCore
+      - package: NeuralTextureStudio
+        product: NeuralTextureKit
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        # Nothing here is used from Objective-C, and copying the header is not allowed in the script sandbox.
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: ""
+  TextureModuleTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests/TextureModuleTests, Tests/ModuleTestSupport]
+    dependencies:
+      - target: TextureModule
+      - package: GTCore
+        product: GTCore
+      - package: NeuralTextureStudio
+        product: NeuralTextureKit
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.texture-tests
+    scheme:
+      testTargets: [TextureModuleTests]

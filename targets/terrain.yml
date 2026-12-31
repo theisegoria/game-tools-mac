@@ -1,0 +1,193 @@
+# An app that shows the Terrain Studio editor uses `templates: [TerrainEditorApp]`. It brings the tool's shaders as TerrainShaders.bundle,
+# because every studio gives its shaders the same names and one app has one default library.
+# The app must also merge the tool's text into its own (see "Merge text" in TerrainEditorTestHost) and
+# declare the .terrainproject and .groundscan types (see the host's Info.plist).
+targetTemplates:
+  # What the editor needs inside an app. The app itself lists the libraries with those of the other tools.
+  TerrainEditorResources:
+    sources:
+      # Two examples that the caves panel offers.
+      - path: ../Terrain Studio/Examples/ThreeCaves.json
+        buildPhase: resources
+      - path: ../Terrain Studio/Examples/Caves.json
+        buildPhase: resources
+    dependencies:
+      - target: TerrainShaders
+  TerrainEditorApp:
+    templates: [TerrainEditorResources]
+    dependencies:
+      - target: TerrainEditor
+      - target: Terrain/TerrainStudioKit
+      - target: Terrain/TerrainStudioCompanionFormat
+targets:
+  TerrainModule:
+    type: library.static
+    platform: macOS
+    sources: [Sources/GTModules/TerrainModule]
+    dependencies:
+      - package: GTCore
+        product: GTCore
+      - target: Terrain/TerrainStudioKit
+      - target: Terrain/TerrainStudioCompanionFormat
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        # Nothing here is used from Objective-C, and the script sandbox forbids copying the header.
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: ""
+  TerrainModuleTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests/TerrainModuleTests, Tests/ModuleTestSupport]
+    dependencies:
+      - target: TerrainModule
+      - package: GTCore
+        product: GTCore
+      - target: Terrain/TerrainStudioKit
+      - target: Terrain/TerrainStudioCompanionFormat
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.terrain-tests
+    scheme:
+      testTargets: [TerrainModuleTests]
+  TerrainShaders:
+    type: bundle
+    platform: macOS
+    sources: [../Terrain Studio/App/Scene.metal]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.terrain-shaders
+        # It holds no program. The app that contains it signs it as a resource.
+        CODE_SIGNING_ALLOWED: NO
+        SKIP_INSTALL: YES
+  TerrainEditor:
+    type: library.static
+    platform: macOS
+    sources:
+      - path: ../Terrain Studio/App
+        includes: ["*.swift"]
+        # iPhone pairing needs the network and the Keychain, and importing a capture opens a document window.
+        excludes: ["StudioApp.swift", "GameLinkButton.swift", "CompanionLinkUI.swift", "CaptureImport.swift"]
+      - path: Sources/GTEditors/TerrainEditor
+        includes: ["*.swift"]
+      # The same stand-ins for SwiftUI's scene storage and undo manager.
+      - path: Sources/GTEditors/HapticEditor/ToolBridge.swift
+      # What all hosted editors share, and what the seven with one kind of document share.
+      - path: Sources/GTEditors/Shared
+      - path: Sources/GTEditors/SharedStudio
+    dependencies:
+      - target: Terrain/TerrainStudioKit
+      - target: Terrain/TerrainStudioCompanionFormat
+    buildRules:
+      - name: Use the shaders in TerrainShaders.bundle
+        # No folder with spaces here: Xcode splits this at spaces, and the rule would silently never run.
+        filePattern: "*/App/Viewport.swift"
+        # Copies the file with its one line that loads shaders changed. Inline, because the sandbox lets a rule read only its input.
+        script: |
+          set -e
+          if [ "$(grep -c 'gpu\.makeDefaultLibrary()' "$SCRIPT_INPUT_FILE")" != 1 ]; then
+            echo "error: Terrain Studio loads its shaders in another way now. Look at TerrainShaders.swift."
+            exit 1
+          fi
+          { echo "#sourceLocation(file: \"$SCRIPT_INPUT_FILE\", line: 1)"
+            sed 's/gpu\.makeDefaultLibrary()/terrainShaderLibrary(gpu)/' "$SCRIPT_INPUT_FILE"
+            printf '\nlet terrainViewportIsChanged = true\n'; } > "$SCRIPT_OUTPUT_FILE_0"
+        outputFiles: ["$(DERIVED_FILE_DIR)/TerrainViewport.swift"]
+        runOncePerArchitecture: false
+      - name: Change what our app does itself
+        filePattern: "*/App/StudioHelp.swift"
+        script: |
+          set -e
+          text="$(cat "$SCRIPT_INPUT_FILE")"
+          change() {
+            if [ "$(printf '%s\n' "$text" | grep -cF -- "$1")" != 1 ]; then
+              echo "error: $SCRIPT_INPUT_FILE should have this line once: $1. Terrain Studio changed. Look at targets/terrain.yml."
+              exit 1
+            fi
+            text="$(printf '%s\n' "$text" | OLD="$1" NEW="$2" perl -pe 's/\Q$ENV{OLD}\E/$ENV{NEW}/')"
+          }
+          case "$SCRIPT_INPUT_FILE" in
+          */StudioHelp.swift)
+            # Command-Shift-E is our own Export. Two buttons with one shortcut would leave it to chance which answers.
+            change 'static let studioExport = KeyboardShortcut("e",modifiers:[.shift,.command])' 'static let studioExport: KeyboardShortcut? = nil'
+            mark=terrainHelpIsChanged ;;
+          esac
+          printf '#sourceLocation(file: "%s", line: 1)\n%s\nlet %s = true\n' "$SCRIPT_INPUT_FILE" "$text" "$mark" > "$SCRIPT_OUTPUT_FILE_0"
+        outputFiles: ["$(DERIVED_FILE_DIR)/Terrain$(INPUT_FILE_NAME)"]
+        runOncePerArchitecture: false
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: ""
+        OTHER_SWIFT_FLAGS: "$(inherited) -module-alias StudioKit=TerrainStudioKit -module-alias CompanionFormat=TerrainStudioCompanionFormat"
+  # Runs only as the host of TerrainEditorTests, with no window and no Dock icon.
+  # It holds Haptic Composer's editor too, because the app has both.
+  TerrainEditorTestHost:
+    type: application
+    platform: macOS
+    templates: [TerrainEditorApp]
+    sources:
+      - Tests/TerrainEditorTests/Host
+      # Haptic Composer's shaders are the app's default library.
+      - path: ../Haptic Composer/App/Scene.metal
+    dependencies:
+      - target: HapticEditor
+      - target: Haptic/HapticComposerKit
+    postBuildScripts:
+      - name: Merge text
+        script: |
+          set -e
+          python3 "$SCRIPT_INPUT_FILE_3" "$SCRIPT_INPUT_FILE_1" "$DERIVED_FILE_DIR/Terrain.xcstrings" "$SCRIPT_INPUT_FILE_0"
+          python3 "$SCRIPT_INPUT_FILE_4" --compile "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH" --temp "$DERIVED_FILE_DIR" "$SCRIPT_INPUT_FILE_0" "$DERIVED_FILE_DIR/Terrain.xcstrings" "$SCRIPT_INPUT_FILE_2"
+        inputFiles:
+          - $(SRCROOT)/../Haptic Composer/App/Localizable.xcstrings
+          - $(SRCROOT)/../Terrain Studio/App/Localizable.xcstrings
+          - $(SRCROOT)/Sources/GTEditors/TerrainEditor/Text.xcstrings
+          - $(SRCROOT)/Sources/GTEditors/TerrainEditor/terrain_text.py
+          - $(SRCROOT)/script/merge_strings.py
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.strings
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.stringsdict
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ja.lproj/Localizable.strings
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ja.lproj/Localizable.stringsdict
+          - $(DERIVED_FILE_DIR)/Localizable.xcstrings
+          - $(DERIVED_FILE_DIR)/Terrain.xcstrings
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.terrain-editor-host
+        INFOPLIST_FILE: Tests/TerrainEditorTests/Host/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+        ENABLE_DEBUG_DYLIB: NO
+        # Tests reach the editors' internals through this app, so keep all of them. It also shows that nothing is defined twice.
+        OTHER_LDFLAGS: "$(inherited) -all_load"
+        DEAD_CODE_STRIPPING: NO
+  TerrainEditorTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/TerrainEditorTests
+        excludes: [Host]
+    dependencies:
+      - target: TerrainEditorTestHost
+      - target: TerrainEditor
+        link: false
+      - target: HapticEditor
+        link: false
+      - target: Terrain/TerrainStudioKit
+        link: false
+      - target: Terrain/TerrainStudioCompanionFormat
+        link: false
+      - target: Haptic/HapticComposerKit
+        link: false
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.terrain-editor-tests
+        # Otherwise the bundle asks for a second NSApplication, which crashes.
+        INFOPLIST_KEY_NSPrincipalClass: ""
+        # The tests name each kit in full. The aliases only let them read the editors, which were built with their own.
+        OTHER_SWIFT_FLAGS: "$(inherited) -module-alias CompanionFormat=TerrainStudioCompanionFormat"
+    scheme:
+      testTargets: [TerrainEditorTests]

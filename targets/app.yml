@@ -1,0 +1,175 @@
+targetTemplates:
+  # Every tool's editor. A new one goes here, and its shaders and examples in the templates of GameToolsApp.
+  Editors:
+    dependencies:
+      - target: StudioEditors
+      - package: MaterialLabKit
+        product: MaterialLabCore
+      - target: HapticEditor
+      - target: TerrainEditor
+      - target: LightEditor
+      - target: SkinEditor
+      - target: VoxelEditor
+      - target: MotionEditor
+      - target: FaceEditor
+      - target: ClothEditor
+  # The link with the iPhone app, and the older one that four studios' iPhone apps use. Those four studios have the same files,
+  # byte for byte, so only one copy is linked.
+  PhoneLinks:
+    dependencies:
+      - package: GTCore
+        product: GTPhoneLink
+      - target: Terrain/TerrainStudioCompanionLink
+targets:
+  GTShell:
+    type: library.static
+    platform: macOS
+    sources: [Sources/GTShell]
+    dependencies:
+      - package: GTCore
+        product: GTCore
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+        # Nothing here is used from Objective-C, and the script sandbox forbids copying the header.
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: ""
+    scheme: {}
+  # Everything in the app except its entry point, so tests can use it without starting the app.
+  GTApp:
+    type: library.static
+    platform: macOS
+    templates: [Tools, Editors, PhoneLinks]
+    sources:
+      - Sources/App/Kit
+      # The list of tools, shared with the command line.
+      - Sources/gametools/Tools.swift
+    dependencies:
+      - target: GTShell
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: ""
+        # As in MaterialModule: a static library gets no module map for the package's C core.
+        OTHER_SWIFT_FLAGS: $(inherited) -Xcc "-fmodule-map-file=$(OBJROOT)/GeneratedModuleMaps/MaterialLabCore.modulemap"
+  # Not "GameTools": on a Mac disk its build folder and scheme would be the same files as those of the command `gametools`.
+  GameToolsApp:
+    type: application
+    platform: macOS
+    # After Editors: what a tool's editor needs inside the app, such as its shaders and examples.
+    templates: [Tools, Editors, PhoneLinks, ReleaseProgram, TerrainEditorResources, LightEditorResources, SkinEditorResources, VoxelEditorResources, MotionEditorResources, FaceEditorResources]
+    sources:
+      - path: Sources/App/Main
+        excludes: [Info.plist]
+      # Haptic Composer's editor looks for its shaders in the main app bundle.
+      - path: ../Haptic Composer/App/Scene.metal
+      # The core's and the tools' errors in the person's language. script/error_texts.py checks it.
+      - path: Sources/App/Resources/Errors.xcstrings
+      - path: LICENSE
+        buildPhase: resources
+      # Drawn by script/draw_icon.py.
+      - path: Sources/App/Resources/GameTools.icon
+        type: file
+        buildPhase: resources
+    dependencies:
+      - target: GTApp
+      - target: GTShell
+      # Runs jobs. Inside Contents/MacOS it finds the app's resources, such as the training shader.
+      - target: gametools
+        embed: true
+        codeSign: true
+        link: false
+        copy:
+          destination: executables
+    postBuildScripts:
+      # One text table for the app and every tool's editor. The catalogs are listed in script/app_text.xcfilelist.
+      - name: Merge text
+        script: python3 "$SCRIPT_INPUT_FILE_0" --compile "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH" --temp "$DERIVED_FILE_DIR" --list "$SCRIPT_INPUT_FILE_LIST_0"
+        inputFiles: [$(SRCROOT)/script/merge_strings.py]
+        inputFileLists: [$(SRCROOT)/script/app_text.xcfilelist]
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.strings
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.stringsdict
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ja.lproj/Localizable.strings
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ja.lproj/Localizable.stringsdict
+          - $(DERIVED_FILE_DIR)/Localizable.xcstrings
+      - name: Collect notices
+        script: python3 "$SCRIPT_INPUT_FILE_0" "$SCRIPT_INPUT_FILE_1" "$SCRIPT_INPUT_FILE_LIST_0" "$SCRIPT_OUTPUT_FILE_0"
+        inputFiles: [$(SRCROOT)/script/notices.py, $(SRCROOT)/tools.lock.json]
+        inputFileLists: [$(SRCROOT)/script/notices.xcfilelist]
+        outputFiles: [$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Notices.json]
+    # XcodeGen writes Info.plist from this. Change it here.
+    info:
+      path: Sources/App/Main/Info.plist
+      properties:
+        CFBundleDisplayName: Game Tools
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, ja]
+        LSApplicationCategoryType: public.app-category.developer-tools
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHighResolutionCapable: true
+        # Only when a person allows iPhones in Settings, or receives from a studio's iPhone app. The app has no sandbox, so it needs no entitlement for this.
+        NSLocalNetworkUsageDescription: Lets iPhones that you paired see your open project, send captures and approve jobs.
+        NSBonjourServices: [_gametools._tcp, _studiocompanion._tcp]
+        NSHumanReadableCopyright: Copyright © 2026 Benjamin Haire. Apache License 2.0.
+        NSPrincipalClass: NSApplication
+        # A project is a folder with project.json. This lets the Dock and Open With pass folders; the Finder stays their usual app.
+        CFBundleDocumentTypes:
+          - {CFBundleTypeName: Game Tools Project, CFBundleTypeRole: Editor, LSHandlerRank: Alternate, LSItemContentTypes: [public.folder]}
+        # The tools' own files, one line for each type.
+        UTImportedTypeDeclarations:
+          - {UTTypeIdentifier: io.github.theisegoria.hapticcomposer.project, UTTypeDescription: Haptic Composer Project, UTTypeConformsTo: [public.json], UTTypeTagSpecification: {public.filename-extension: [hapticrules]}}
+          - {UTTypeIdentifier: io.github.theisegoria.hapticreview, UTTypeDescription: Haptic Review, UTTypeConformsTo: [com.apple.package, public.composite-content], UTTypeTagSpecification: {public.filename-extension: [hapticreview]}}
+          - {UTTypeIdentifier: io.github.theisegoria.terrainstudio.project, UTTypeDescription: Terrain Studio Project, UTTypeConformsTo: [public.json], UTTypeTagSpecification: {public.filename-extension: [terrainproject]}}
+          - {UTTypeIdentifier: io.materiallab.capture, UTTypeDescription: Material Lab Capture, UTTypeConformsTo: [public.json], UTTypeTagSpecification: {public.filename-extension: [pbrcapture]}}
+          - {UTTypeIdentifier: io.github.theisegoria.groundscan, UTTypeDescription: Ground Scan Capture, UTTypeConformsTo: [com.apple.package], UTTypeTagSpecification: {public.filename-extension: [groundscan]}}
+          - {UTTypeIdentifier: io.github.theisegoria.neurallightstudio.project, UTTypeDescription: Neural Light Studio Project, UTTypeConformsTo: [public.json], UTTypeTagSpecification: {public.filename-extension: [nlightproject]}}
+          - {UTTypeIdentifier: io.github.theisegoria.lightreference, UTTypeDescription: Light Reference Capture, UTTypeConformsTo: [com.apple.package], UTTypeTagSpecification: {public.filename-extension: [lightreference]}}
+          - {UTTypeIdentifier: io.github.theisegoria.neuralskinstudio.project, UTTypeDescription: Neural Skin Studio Project, UTTypeConformsTo: [public.json], UTTypeTagSpecification: {public.filename-extension: [nskinproject]}}
+          - {UTTypeIdentifier: io.github.theisegoria.voxeloctreebaker.project, UTTypeDescription: Voxel Octree Baker Project, UTTypeConformsTo: [public.json], UTTypeTagSpecification: {public.filename-extension: [svoproject]}}
+          - {UTTypeIdentifier: io.github.theisegoria.voxeloctreebaker.recipe, UTTypeDescription: Voxel bake recipe, UTTypeConformsTo: [public.json], UTTypeTagSpecification: {public.filename-extension: [svobake]}}
+          - {UTTypeIdentifier: io.github.theisegoria.voxeloctreebaker.svo, UTTypeDescription: Sparse voxel octree, UTTypeConformsTo: [public.data], UTTypeTagSpecification: {public.filename-extension: [svo]}}
+          - {UTTypeIdentifier: io.github.theisegoria.voxelscan, UTTypeDescription: Voxel Scan, UTTypeConformsTo: [com.apple.package], UTTypeTagSpecification: {public.filename-extension: [voxelscan]}}
+          - {UTTypeIdentifier: io.github.theisegoria.neuralmotionstudio.project, UTTypeDescription: Neural Motion Studio Project, UTTypeConformsTo: [public.json], UTTypeTagSpecification: {public.filename-extension: [nmotionproject]}}
+          - {UTTypeIdentifier: io.github.theisegoria.motioncapture, UTTypeDescription: Motion Capture Take, UTTypeConformsTo: [com.apple.package, public.composite-content], UTTypeTagSpecification: {public.filename-extension: [motioncapture]}}
+          - {UTTypeIdentifier: io.github.theisegoria.faceanimationstudio.project, UTTypeDescription: Face Animation Studio Project, UTTypeConformsTo: [public.json], UTTypeTagSpecification: {public.filename-extension: [faceproject]}}
+          - {UTTypeIdentifier: io.github.theisegoria.facecapture, UTTypeDescription: Face Capture, UTTypeConformsTo: [com.apple.package, public.composite-content], UTTypeTagSpecification: {public.filename-extension: [facecapture]}}
+          - {UTTypeIdentifier: io.github.theisegoria.neuralcloth.project, UTTypeDescription: Neural Cloth Project, UTTypeConformsTo: [com.apple.package, public.composite-content], UTTypeTagSpecification: {public.filename-extension: [nclothproject]}}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools
+        # "GameTools" and the helper "gametools" would be one file name on a Mac disk.
+        PRODUCT_NAME: Game Tools
+        PRODUCT_MODULE_NAME: GameToolsApp
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: GameTools
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+    scheme: {}
+  AppTests:
+    type: bundle.unit-test
+    platform: macOS
+    templates: [Tools, Editors, PhoneLinks]
+    sources: [Tests/AppTests]
+    dependencies:
+      - target: GTApp
+      - target: GTShell
+      # Built first, so tests can look inside it. They never start it.
+      - target: GameToolsApp
+        link: false
+        embed: false
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.app-tests
+        # No host app: a host would open windows.
+        # No module alias either: the face tool has a real module with the name CompanionFormat, and the app's code loads it.
+        TEST_HOST: ""
+        BUNDLE_LOADER: ""
+    scheme:
+      testTargets: [AppTests]
+      environmentVariables:
+        # A test that forgets its own channel folder must fail here instead of reaching a running game.
+        STUDIO_LINK_ROOT: /var/empty/no-studio-link

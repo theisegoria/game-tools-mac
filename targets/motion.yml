@@ -1,0 +1,279 @@
+# An app that shows the Neural Motion Studio editor uses `templates: [MotionEditorApp]`. It brings the tool's shaders as MotionShaders.bundle,
+# because every studio gives its shaders the same names and one app has one default library.
+# The app must also merge the tool's text into its own (see "Merge text" in MotionEditorTestHost) and
+# declare the .nmotionproject and .motioncapture types (see the host's Info.plist).
+projectReferences:
+  Motion:
+    path: ../Neural Motion Studio/NeuralMotionStudio.xcodeproj
+targetTemplates:
+  # The kit's clang module sits in its own repository. Every target that imports the kit needs the folder.
+  MotionKitUser:
+    settings:
+      base:
+        SWIFT_INCLUDE_PATHS: $(inherited) "$(SRCROOT)/../Neural Motion Studio/Runtime"
+  # The C and Swift files that the tool exports for games. Other studios have a Runtime folder too, so this one goes into MotionRuntime.
+  MotionRuntimeFiles:
+    sources:
+      - path: ../Neural Motion Studio/Runtime
+        type: folder
+        buildPhase:
+          copyFiles:
+            destination: resources
+            subpath: MotionRuntime
+  # What the editor needs inside an app. The app itself lists the libraries with those of the other tools.
+  # It sets no include path, because a target can have that setting only once and the app has its own.
+  MotionEditorResources:
+    templates: [MotionRuntimeFiles]
+    sources:
+      # The mannequin in the viewport. The tool's NOTICE names its sources, and the app must show that too.
+      - path: ../Neural Motion Studio/App/Mannequin/mannequin.nbsbody
+        buildPhase: resources
+      - path: ../Neural Motion Studio/App/Mannequin/mannequin.nbsshade
+        buildPhase: resources
+    dependencies:
+      - target: MotionShaders
+  MotionEditorApp:
+    templates: [MotionKitUser, MotionEditorResources]
+    dependencies:
+      - target: MotionEditor
+      - target: Motion/NeuralMotionStudioKit
+      - target: Motion/NeuralMotionStudioCompanionFormat
+targets:
+  MotionModule:
+    type: library.static
+    platform: macOS
+    templates: [MotionKitUser]
+    sources:
+      - Sources/GTModules/MotionModule
+      # For the command-line tool where it is built, outside an app.
+      - path: ../Neural Motion Studio/Runtime
+        type: folder
+        buildPhase:
+          copyFiles:
+            destination: productsDirectory
+            subpath: MotionRuntime
+    dependencies:
+      - package: GTCore
+        product: GTCore
+      - target: Motion/NeuralMotionStudioKit
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        # Nothing here is used from Objective-C, and the script sandbox forbids copying the header.
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: ""
+  # A worker with only this module, so the tests can train in a process of its own.
+  MotionTestWorker:
+    type: tool
+    platform: macOS
+    templates: [MotionKitUser]
+    sources: [Tests/MotionModuleTests/Worker]
+    dependencies:
+      - target: MotionModule
+      - package: GTCore
+        product: GTCore
+      - target: Motion/NeuralMotionStudioKit
+      - target: Motion/NeuralMotionStudioCompanionFormat
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.motion-test-worker
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+  MotionModuleTests:
+    type: bundle.unit-test
+    platform: macOS
+    templates: [MotionKitUser]
+    sources:
+      - path: Tests/MotionModuleTests
+        excludes: [Worker]
+      - path: Tests/ModuleTestSupport
+    dependencies:
+      - target: MotionModule
+      - target: MotionTestWorker
+        link: false
+      - package: GTCore
+        product: GTCore
+      - target: Motion/NeuralMotionStudioKit
+      - target: Motion/NeuralMotionStudioCompanionFormat
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.motion-tests
+    scheme:
+      testTargets: [MotionModuleTests]
+  MotionShaders:
+    type: bundle
+    platform: macOS
+    sources: [../Neural Motion Studio/App/Scene.metal]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.motion-shaders
+        # It holds no program. The app that contains it signs it as a resource.
+        CODE_SIGNING_ALLOWED: NO
+        SKIP_INSTALL: YES
+  MotionEditor:
+    type: library.static
+    platform: macOS
+    templates: [MotionKitUser]
+    sources:
+      - path: ../Neural Motion Studio/App
+        includes: ["*.swift"]
+        # iPhone pairing needs the network and the Keychain.
+        excludes: ["StudioApp.swift", "GameLinkButton.swift", "CompanionLinkUI.swift"]
+      - path: Sources/GTEditors/MotionEditor
+        includes: ["*.swift"]
+      # The same stand-ins for SwiftUI's scene storage and undo manager.
+      - path: Sources/GTEditors/HapticEditor/ToolBridge.swift
+      # What all hosted editors share, and what the seven with one kind of document share.
+      - path: Sources/GTEditors/Shared
+      - path: Sources/GTEditors/SharedStudio
+    dependencies:
+      - target: Motion/NeuralMotionStudioKit
+      - target: Motion/NeuralMotionStudioCompanionFormat
+    buildRules:
+      - name: Use the shaders in MotionShaders.bundle
+        # No folder with spaces here: Xcode splits this at spaces, and the rule would silently never run.
+        filePattern: "*/App/Viewport.swift"
+        # Copies the file with its one line that loads shaders changed. Inline, because the sandbox lets a rule read only its input.
+        script: |
+          set -e
+          if [ "$(grep -c 'gpu\.makeDefaultLibrary()' "$SCRIPT_INPUT_FILE")" != 1 ]; then
+            echo "error: Neural Motion Studio loads its shaders in another way now. Look at MotionShaders.swift."
+            exit 1
+          fi
+          {
+            echo "#sourceLocation(file: \"$SCRIPT_INPUT_FILE\", line: 1)"
+            sed 's/gpu\.makeDefaultLibrary()/motionShaderLibrary(gpu)/' "$SCRIPT_INPUT_FILE"
+            printf '\nlet motionViewportIsChanged = true\n'
+          } > "$SCRIPT_OUTPUT_FILE_0"
+        outputFiles: ["$(DERIVED_FILE_DIR)/MotionViewport.swift"]
+        runOncePerArchitecture: false
+      - name: Adapt Editor.swift
+        filePattern: "*/App/Editor.swift"
+        # In this app the word already means something else, so this meaning has a key of its own, which is in Text.xcstrings.
+        # And playback shows fewer frames while a GPU job runs. See PreviewPace.swift.
+        script: |
+          set -e
+          for word in 'Button("Fit",' 'try await Task.sleep(until:next,clock:clock)'; do
+            if [ "$(grep -cF -- "$word" "$SCRIPT_INPUT_FILE")" != 1 ]; then
+              echo "error: $SCRIPT_INPUT_FILE should contain $word once. Neural Motion Studio changed: update this rule in targets/motion.yml."
+              exit 1
+            fi
+          done
+          {
+            echo "#sourceLocation(file: \"$SCRIPT_INPUT_FILE\", line: 1)"
+            sed -e 's/Button("Fit",/Button("Fit (view)",/' \
+              -e 's/try await Task\.sleep(until:next,clock:clock)/try await PreviewPace.pause(until:next)/' "$SCRIPT_INPUT_FILE"
+            printf '\nlet motionEditorIsChanged = true\n'
+          } > "$SCRIPT_OUTPUT_FILE_0"
+        outputFiles: ["$(DERIVED_FILE_DIR)/MotionEditorView.swift"]
+        runOncePerArchitecture: false
+      - name: Adapt Controls.swift
+        filePattern: "*/App/Controls.swift"
+        # In this app the word already means something else, so this meaning has a key of its own, which is in Text.xcstrings.
+        script: |
+          set -e
+          if [ "$(grep -cF 'InspectorHeader("Contacts")' "$SCRIPT_INPUT_FILE")" != 1 ]; then
+            echo "error: $SCRIPT_INPUT_FILE should contain InspectorHeader(\"Contacts\") once. Neural Motion Studio changed: update this rule in targets/motion.yml."
+            exit 1
+          fi
+          {
+            echo "#sourceLocation(file: \"$SCRIPT_INPUT_FILE\", line: 1)"
+            sed 's/InspectorHeader("Contacts")/InspectorHeader("Contacts (feet)")/' "$SCRIPT_INPUT_FILE"
+            printf '\nlet motionControlsAreChanged = true\n'
+          } > "$SCRIPT_OUTPUT_FILE_0"
+        outputFiles: ["$(DERIVED_FILE_DIR)/MotionControls.swift"]
+        runOncePerArchitecture: false
+    settings:
+      base:
+        SKIP_INSTALL: YES
+        SWIFT_OBJC_INTERFACE_HEADER_NAME: ""
+        OTHER_SWIFT_FLAGS: "$(inherited) -module-alias StudioKit=NeuralMotionStudioKit -module-alias CompanionFormat=NeuralMotionStudioCompanionFormat"
+  # Runs only as the host of MotionEditorTests, with no window and no Dock icon.
+  # It holds the editors of Haptic Composer and Terrain Studio too, because the app has them all.
+  MotionEditorTestHost:
+    type: application
+    platform: macOS
+    templates: [MotionEditorApp, TerrainEditorApp]
+    sources:
+      - Tests/MotionEditorTests/Host
+      # Haptic Composer's shaders are the app's default library.
+      - path: ../Haptic Composer/App/Scene.metal
+    dependencies:
+      - target: MotionModule
+      - package: GTCore
+        product: GTCore
+      - target: HapticEditor
+      - target: Haptic/HapticComposerKit
+    postBuildScripts:
+      - name: Merge text
+        script: |
+          set -e
+          python3 "$SCRIPT_INPUT_FILE_5" "$SCRIPT_INPUT_FILE_1" "$DERIVED_FILE_DIR/Terrain.xcstrings" "$SCRIPT_INPUT_FILE_0"
+          python3 "$SCRIPT_INPUT_FILE_6" "$SCRIPT_INPUT_FILE_2" "$DERIVED_FILE_DIR/Motion.xcstrings" "$SCRIPT_INPUT_FILE_0" "$DERIVED_FILE_DIR/Terrain.xcstrings"
+          python3 "$SCRIPT_INPUT_FILE_7" --compile "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH" --temp "$DERIVED_FILE_DIR" "$SCRIPT_INPUT_FILE_0" "$DERIVED_FILE_DIR/Terrain.xcstrings" "$SCRIPT_INPUT_FILE_3" "$DERIVED_FILE_DIR/Motion.xcstrings" "$SCRIPT_INPUT_FILE_4"
+        inputFiles:
+          - $(SRCROOT)/../Haptic Composer/App/Localizable.xcstrings
+          - $(SRCROOT)/../Terrain Studio/App/Localizable.xcstrings
+          - $(SRCROOT)/../Neural Motion Studio/App/Localizable.xcstrings
+          - $(SRCROOT)/Sources/GTEditors/TerrainEditor/Text.xcstrings
+          - $(SRCROOT)/Sources/GTEditors/MotionEditor/Text.xcstrings
+          - $(SRCROOT)/Sources/GTEditors/TerrainEditor/terrain_text.py
+          - $(SRCROOT)/Sources/GTEditors/MotionEditor/motion_text.py
+          - $(SRCROOT)/script/merge_strings.py
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.strings
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.stringsdict
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ja.lproj/Localizable.strings
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ja.lproj/Localizable.stringsdict
+          - $(DERIVED_FILE_DIR)/Localizable.xcstrings
+          - $(DERIVED_FILE_DIR)/Terrain.xcstrings
+          - $(DERIVED_FILE_DIR)/Motion.xcstrings
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.motion-editor-host
+        INFOPLIST_FILE: Tests/MotionEditorTests/Host/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+        ENABLE_DEBUG_DYLIB: NO
+        # Tests reach the editors' internals through this app, so keep all of them. It also shows that nothing is defined twice.
+        OTHER_LDFLAGS: "$(inherited) -all_load"
+        DEAD_CODE_STRIPPING: NO
+  MotionEditorTests:
+    type: bundle.unit-test
+    platform: macOS
+    templates: [MotionKitUser]
+    sources:
+      - path: Tests/MotionEditorTests
+        excludes: [Host]
+    dependencies:
+      - target: MotionEditorTestHost
+      - target: MotionEditor
+        link: false
+      - target: MotionModule
+        link: false
+      - target: TerrainEditor
+        link: false
+      - target: HapticEditor
+        link: false
+      - package: GTCore
+        product: GTCore
+        link: false
+      - target: Motion/NeuralMotionStudioKit
+        link: false
+      - target: Motion/NeuralMotionStudioCompanionFormat
+        link: false
+      - target: Terrain/TerrainStudioKit
+        link: false
+      - target: Terrain/TerrainStudioCompanionFormat
+        link: false
+      - target: Haptic/HapticComposerKit
+        link: false
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.theisegoria.gametools.motion-editor-tests
+        # Otherwise the bundle asks for a second NSApplication, which crashes.
+        INFOPLIST_KEY_NSPrincipalClass: ""
+    scheme:
+      testTargets: [MotionEditorTests]

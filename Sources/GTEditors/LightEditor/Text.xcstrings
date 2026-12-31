@@ -1,0 +1,556 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "A .gltf scene with embedded buffers": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "バッファを埋め込んだ.gltfシーン"
+          }
+        }
+      }
+    },
+    "A .nlightproject file to copy, with its history": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "コピーする.nlightprojectファイル（履歴を含む）"
+          }
+        }
+      }
+    },
+    "A bake was requested. The result appears here when it is finished.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ベイクを依頼しました。完了すると、ここに結果が表示されます。"
+          }
+        }
+      }
+    },
+    "A finished bake from light.bake": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "light.bakeで完了したベイク"
+          }
+        }
+      }
+    },
+    "Also time each decoder on the GPU; field only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "各デコーダーの時間をGPUでも計測（fieldのみ）"
+          }
+        }
+      }
+    },
+    "Also trace the reference on the CPU; field only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "CPUでも基準値をトレース（fieldのみ）"
+          }
+        }
+      }
+    },
+    "Bake a scene's indirect light into a small network. It can be stopped but not resumed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "シーンの間接光を小さなネットワークにベイク。停止はできますが、再開はできません"
+          }
+        }
+      }
+    },
+    "Baking poses trains new fields. Apply your changes, then use light.bake with what set to states.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ポーズのベイクでは新しいフィールドを学習します。変更を適用してから、whatをstatesにしてlight.bakeを実行してください。"
+          }
+        }
+      }
+    },
+    "Change one control, or the gain or name of a light layer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "設定値、または照明レイヤーのゲインや名前を1つ変更"
+          }
+        }
+      }
+    },
+    "Check that a light project opens, keeps a sound history and can be baked. It does not bake": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "照明プロジェクトが開けること、履歴が正常なこと、ベイクできることを確認。ベイクは行いません"
+          }
+        }
+      }
+    },
+    "Choose a field file with the .nlight extension.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "拡張子が.nlightのフィールドファイルを選んでください。"
+          }
+        }
+      }
+    },
+    "Corrections": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "補正"
+          }
+        }
+      }
+    },
+    "Cpu reference": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "CPUの基準値"
+          }
+        }
+      }
+    },
+    "Degrees": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "角度"
+          }
+        }
+      }
+    },
+    "Epochs": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "学習回数"
+          }
+        }
+      }
+    },
+    "Field bytes": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "フィールドのサイズ"
+          }
+        }
+      }
+    },
+    "Fit": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "フィット方法"
+          }
+        }
+      }
+    },
+    "Fit a correction file for overlapping poses; states only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "重なるポーズ用の補正ファイルを作成（statesのみ）"
+          }
+        }
+      }
+    },
+    "Gpu timing": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "GPUの計測"
+          }
+        }
+      }
+    },
+    "Held out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "検証用サンプル"
+          }
+        }
+      }
+    },
+    "How far the door opens, in degrees; door only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドアを開く角度（度、doorのみ）"
+          }
+        }
+      }
+    },
+    "How to fit each pose; states only": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "各ポーズのフィット方法（statesのみ）"
+          }
+        }
+      }
+    },
+    "Layers": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "レイヤー"
+          }
+        }
+      }
+    },
+    "Lights": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "照明"
+          }
+        }
+      }
+    },
+    "Make a light project, or start one from a .nlightproject or .gltf file": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "照明プロジェクトを作成。.nlightprojectや.gltfファイルからも作成できます"
+          }
+        }
+      }
+    },
+    "Make a small picture of a scene, or of the light in a finished bake": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "シーン、または完了したベイクの光の小さな画像を作成"
+          }
+        }
+      }
+    },
+    "Methods": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "方式"
+          }
+        }
+      }
+    },
+    "Name of the file or folder; the asset's name if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ファイルまたはフォルダの名前。省略するとアセット名"
+          }
+        }
+      }
+    },
+    "Name of the new bake; the project's name if left out": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新しいベイクの名前。省略するとプロジェクト名"
+          }
+        }
+      }
+    },
+    "Rays": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "レイ"
+          }
+        }
+      }
+    },
+    "Scene lights": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "シーンの照明"
+          }
+        }
+      }
+    },
+    "Show the controls, layers and history of a light project, or the files and errors of a bake": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "照明プロジェクトの設定、レイヤー、履歴、またはベイクのファイルと誤差を表示"
+          }
+        }
+      }
+    },
+    "State groups": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "状態グループ"
+          }
+        }
+      }
+    },
+    "Such as exposure, rays, lamp0 or lamp0.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "例：exposure、rays、lamp0、lamp0.name"
+          }
+        }
+      }
+    },
+    "The door study trains new fields. Make it with light.bake and what set to door.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ドアの検証では新しいフィールドを学習します。whatをdoorにしてlight.bakeを実行してください。"
+          }
+        }
+      }
+    },
+    "The light project": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "照明プロジェクト"
+          }
+        }
+      }
+    },
+    "The light project or a finished bake": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "照明プロジェクトまたは完了したベイク"
+          }
+        }
+      }
+    },
+    "The new value; an empty name restores the default": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "新しい値。名前を空にすると初期値に戻ります"
+          }
+        }
+      }
+    },
+    "This bake has no CPU reference. Make one with light.bake and its cpuReference option.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このベイクにはCPUの基準値がありません。cpuReferenceオプションを付けてlight.bakeを実行してください。"
+          }
+        }
+      }
+    },
+    "This bake has no GPU timing. Make one with light.bake and its gpuTiming option.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このベイクにはGPUの計測結果がありません。gpuTimingオプションを付けてlight.bakeを実行してください。"
+          }
+        }
+      }
+    },
+    "This project has no finished bake. Choose Train, then Start Run.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このプロジェクトには完了したベイクがありません。「学習」を選び、「学習開始」を押してください。"
+          }
+        }
+      }
+    },
+    "This project has no finished bake. Make one with light.bake.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このプロジェクトには完了したベイクがありません。light.bakeを実行してください。"
+          }
+        }
+      }
+    },
+    "This report belongs to other gains or another reference. Bake again, then export.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "このレポートは、別のゲインまたは別の基準値で測定したものです。もう一度ベイクしてから書き出してください。"
+          }
+        }
+      }
+    },
+    "Use the lights in the .gltf file too": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": ".gltfファイルの照明も使用"
+          }
+        }
+      }
+    },
+    "What": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "内容"
+          }
+        }
+      }
+    },
+    "Write a finished bake for a game: the field and its layer names, or the whole folder with decoders": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "完了したベイクをゲーム用に書き出し。フィールドとレイヤー名、またはデコーダーを含むフォルダ全体"
+          }
+        }
+      }
+    },
+    "field is the light field; states adds the project's moving parts; door is the tool's door study": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "fieldは光のフィールド、statesは動く部分も追加、doorはツールのドア検証"
+          }
+        }
+      }
+    },
+    "nlight is what a game loads; folder adds decoders and reports": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "nlightはゲームが読み込むファイル、folderはデコーダーとレポートも追加"
+          }
+        }
+      }
+    },
+    "scene needs no bake; the others compare the ways to store light": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "sceneはベイク不要。その他は光の保存方式を比較"
+          }
+        }
+      }
+    },
+    "Nothing to show": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "表示できる結果がありません"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
