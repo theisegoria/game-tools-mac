@@ -13,7 +13,7 @@
 
 - Decide the version: `MARKETING_VERSION` in `targets/app.yml`. It is 0.1.
 - Check the tag against the tested source commit and review the installer contents. Include the app, sample and licenses. Keep build logs, signing settings, archives and debugging symbols off the download page.
-- Turn on private vulnerability reporting in the public repository's settings. SECURITY.md sends people there.
+- Check which private reporting options are available and keep [SECURITY.md](../SECURITY.md) accurate.
 - Sign with a Developer ID certificate. The build is signed only for this Mac. The helper goes first, then the app:
   `codesign --force --options runtime --timestamp --sign "Developer ID Application" "<app>/Contents/MacOS/gametools"`, then `"<app>"`.
 - Notarize. Store the password once with `xcrun notarytool store-credentials <profile>`. Then:

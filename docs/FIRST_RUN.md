@@ -1,19 +1,20 @@
 # The first ten minutes
 
-You need a built app: see [Build](../README.md#build). Everything here uses a copy of the sample project, so you can't break anything.
-No step before "Train something small" uses the GPU for a training.
+Use a copy of the sample project. Game Tools writes changes to the project folder.
+Training is optional and requires your approval.
 
 ## 1. Open the sample
 
-In the folder of this repository:
+**From the [Mac preview](https://github.com/theisegoria/game-tools-mac/releases)**, open the disk image. Drag **Game Tools** to **Applications** and copy **Sample** to your Desktop. Eject the disk image, launch Game Tools and choose **File → Open Project…**. Select the copy of **Sample** on your Desktop.
+
+**From [source](../README.md#build)**, run these commands in the repository folder with a free destination for the sample.
 
 ```
 cp -R Examples/Sample ~/Desktop/Sample
 open -a "$PWD/build/DerivedData/Build/Products/Debug/Game Tools.app" ~/Desktop/Sample
 ```
 
-Or open the app, choose **Open Project…** and that folder. The board shows eight assets: a material, haptics, a landscape, a light setup, a skin
-setup, voxels, a walk and a face. [Examples](../Examples/README.md) says how each was made.
+You should see eight assets on the board, including a landscape, a brick material and a walking motion. [Examples](../Examples/README.md) explains how each was made.
 
 ## 2. Change something and take it back
 
@@ -25,7 +26,7 @@ A dot on a tab means unsaved edits. Closing asks before anything is lost.
 
 ## 3. Make a material of your own
 
-Drop a photo of a wall, a floor or some fabric on the window. No photo at hand? Drop `Examples/bricks.png`. A new material appears on the board.
+Drop a photo of a wall, a floor or some fabric on the window. You can also save [this brick texture](../Examples/bricks.png) and drop it on the window. A new material appears on the board.
 
 ## 4. Export
 
@@ -54,7 +55,7 @@ Every training asks first, whoever started it.
 `gametools` is inside the app and runs the same commands. With the project open in the window, each step shows there at once.
 
 ```
-G="$PWD/build/DerivedData/Build/Products/Debug/Game Tools.app/Contents/MacOS/gametools"
+G="/Applications/Game Tools.app/Contents/MacOS/gametools"
 "$G" asset list --project ~/Desktop/Sample
 "$G" terrain set Island rain 0.5 --project ~/Desktop/Sample
 "$G" project undo --project ~/Desktop/Sample
@@ -62,7 +63,7 @@ G="$PWD/build/DerivedData/Build/Products/Debug/Game Tools.app/Contents/MacOS/gam
 "$G" project export --profile generic --name Terminal --project ~/Desktop/Sample
 ```
 
-Add `--dry-run` to check a command without changing anything, and `--help` to see what it takes.
+For a local Debug build, set `G="$PWD/build/DerivedData/Build/Products/Debug/Game Tools.app/Contents/MacOS/gametools"` in the repository folder instead. Add `--dry-run` to check a command without changing anything, and `--help` to see what it takes.
 
 ## Next
 
