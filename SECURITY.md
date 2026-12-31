@@ -1,6 +1,6 @@
 # Security
 
-Please don't open a public issue for a security problem. On GitHub, open this repository's **Security** tab and choose **Report a vulnerability**. Only the maintainers can read it.
+Keep details of a suspected security problem private. Check the repository's **Security** tab for **Report a vulnerability**. If private reporting is unavailable, use a confidential channel you already have with the maintainer or ask in a public issue for a private contact method. Leave all details of the problem out of that request.
 
 Say what an attacker could do, how to repeat it, and which version or commit you used. Leave out private projects and captures. This is a small project, so there is no promised time for an answer.
 
