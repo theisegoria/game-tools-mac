@@ -2,19 +2,26 @@
 
 地形を作り、マテリアルを調整し、キャラクターの動きを確かめる。Game Tools は、ゲーム制作のための10種類のツールをひとつのMacアプリにまとめました。画面で編集する場合も、コマンドラインやMCPを使う場合も、同じプロジェクトを扱えます。
 
-[Mac版のプレビュー](https://github.com/theisegoria/game-tools-mac/releases) · [English](README.md) · [コマンド一覧](docs/COMMANDS.md) · [MCPの設定](docs/CONNECT.md)
+[Mac版のプレビュー](https://github.com/theisegoria/game-tools-mac/releases) · [スクリーンショット](docs/SCREENSHOTS.md) · [English](README.md) · [コマンド一覧](docs/COMMANDS.md) · [MCPの設定](docs/CONNECT.md)
 
-![サンプルプロジェクトのアセット一覧](docs/pictures/board.jpg)
+![サンプルプロジェクトのアセット一覧](docs/pictures/board-ja.jpg)
 
 ## インストール
 
-Appleシリコン搭載MacとmacOS 27以降が必要です。ディスクイメージを開き、**Game Tools** を「アプリケーション」にドラッグします。**Sample** フォルダをデスクトップなど書き込み可能な場所にコピーして、アプリで開いてください。プレビュー版ではコマンドやファイル形式が変わることがあります。大切なプロジェクトはコピーを作ってからお試しください。
+Appleシリコン搭載MacとmacOS 27以降が必要です。
+
+1. [リリースページ](https://github.com/theisegoria/game-tools-mac/releases) からディスクイメージをダウンロードして開き、**Game Tools** を「アプリケーション」にドラッグします。
+2. **Sample** フォルダをデスクトップにコピーし、ディスクイメージを取り出します。
+3. Game Tools を起動し、「ファイル」メニューからデスクトップの **Sample** を開きます。
+
+プレビュー版ではコマンドやファイル形式が変わることがあります。大切なプロジェクトはコピーを作ってからお試しください。
 
 ## サンプルを試す
 
 - **Island** で地形の浸食や川の流れを確認します。
 - **Brick wall** でマテリアルの凹凸や反射を調整します。
 - **Walk** で足の接地と移動の軌跡を見比べます。
+- **Blocks** で入れ子の形状を確認し、ボクセルの八分木をベイクします。
 
 ほかにも、ニューラルテクスチャ、触覚フィードバック、間接光、スキニング、ボクセル、表情アニメーション、布のシミュレーションを扱えます。
 

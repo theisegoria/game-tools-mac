@@ -2,7 +2,7 @@
 
 **One Mac app for ten game asset tools.** Build a landscape, inspect a material, tune a walk and export the results from one project. The app includes the `gametools` command and a local MCP server.
 
-[Mac previews](https://github.com/theisegoria/game-tools-mac/releases) · [First steps](docs/FIRST_RUN.md) · [Command reference](docs/COMMANDS.md) · [MCP setup](docs/CONNECT.md) · [日本語](README.ja.md)
+[Mac preview](https://github.com/theisegoria/game-tools-mac/releases) · [Screenshots](docs/SCREENSHOTS.md) · [First steps](docs/FIRST_RUN.md) · [Command reference](docs/COMMANDS.md) · [MCP setup](docs/CONNECT.md) · [日本語](README.ja.md)
 
 ![The project window with the sample project](docs/pictures/board.jpg)
 
@@ -13,7 +13,13 @@
 
 ## Install on a Mac
 
-Use an Apple silicon Mac with macOS 27 or later. Open the disk image from [Releases](https://github.com/theisegoria/game-tools-mac/releases), drag **Game Tools** to **Applications**, and copy **Sample** to a writable folder. Open that folder in Game Tools. The preview includes the app, command line and MCP server in the same bundle. Leave the command inside the app so it can find its resources.
+Use an Apple silicon Mac with macOS 27 or later.
+
+1. Open the disk image from [Releases](https://github.com/theisegoria/game-tools-mac/releases) and drag **Game Tools** to **Applications**.
+2. Copy **Sample** to your Desktop and eject the disk image.
+3. In Game Tools, choose **File → Open Project…** and open the copy of **Sample**. Try **Island** for terrain, **Walk** for animation or **Blocks** for voxels.
+
+The command line and MCP server are built in. Leave the command inside the app so it can find its resources.
 
 The preview's commands and file formats may change. Work with copies of important projects. The iPhone companion is outside this release.
 
